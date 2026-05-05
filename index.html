@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>✨ Астрологическое Слияние</title>
+<title>✨ Астрологическое Слияние 14.1</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0015;min-height:100vh;color:#1f2937;overflow-x:hidden}
@@ -159,15 +159,22 @@ input[type=date]{width:100%;border:1px solid rgba(255,255,255,.15);border-radius
 .karma-border{position:absolute;inset:0;border-radius:20px;border:1px solid rgba(196,181,253,.15);pointer-events:none}
 
 /* DREAMS */
-.dreams-card{background:#fff;border-radius:20px;overflow:hidden;margin-bottom:12px;box-shadow:0 4px 25px rgba(0,0,0,.1)}
-.dreams-head{padding:13px 16px;border-bottom:1px solid #f3f4f6;font-weight:600;font-size:13px;color:#374151;background:linear-gradient(135deg,rgba(124,58,237,.05),rgba(219,39,119,.05))}
-.dream-item{padding:12px 16px;border-bottom:1px solid #f9fafb;display:flex;gap:12px;align-items:flex-start}
+.dreams-card{background:linear-gradient(145deg,#fff 0%,#fbf7ff 48%,#f0fbff 100%);border-radius:20px;overflow:hidden;margin-bottom:12px;box-shadow:0 10px 38px rgba(76,29,149,.18);border:1px solid rgba(168,85,247,.14);position:relative}
+.dreams-card::before{content:'';position:absolute;inset:-40% -20% auto auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.16),transparent 68%);animation:dream-glow 5s ease-in-out infinite;pointer-events:none}
+.dreams-card.offline{background:linear-gradient(145deg,#fff 0%,#fff7ed 44%,#f7f2ff 100%);border-color:rgba(245,158,11,.22)}
+@keyframes dream-glow{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+.dreams-head{padding:14px 16px;border-bottom:1px solid rgba(168,85,247,.12);font-weight:700;font-size:13px;color:#374151;background:linear-gradient(135deg,rgba(124,58,237,.09),rgba(219,39,119,.07),rgba(6,182,212,.06));display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.dreams-head::after{content:'14.1';font-size:9px;letter-spacing:.12em;color:#a855f7;background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.18);padding:3px 8px;border-radius:999px}
+.dream-item{padding:13px 16px;border-bottom:1px solid rgba(243,244,246,.9);display:flex;gap:12px;align-items:flex-start;position:relative;z-index:1;animation:dream-rise .55s ease both;animation-delay:var(--di,0s)}
 .dream-item:last-child{border-bottom:none}
-.dream-icon{font-size:22px;flex-shrink:0;margin-top:2px}
-.dream-title{font-size:12px;font-weight:700;color:#374151;margin-bottom:3px}
-.dream-text{font-size:11px;color:#6b7280;line-height:1.6}
-.dream-badge{display:inline-block;font-size:9px;padding:2px 7px;border-radius:999px;font-weight:600;margin-top:4px}
-
+@keyframes dream-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.dream-icon{width:34px;height:34px;border-radius:14px;font-size:19px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;background:var(--dbg,rgba(168,85,247,.1));box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 5px 16px rgba(31,41,55,.08);animation:dream-icon-float 3.8s ease-in-out infinite}
+@keyframes dream-icon-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+.dream-title{font-size:12px;font-weight:800;color:#312e81;margin-bottom:4px;letter-spacing:.01em}
+.dream-text{font-size:11px;color:#4b5563;line-height:1.7}
+.dream-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;padding:3px 8px;border-radius:999px;font-weight:700;margin-top:6px;letter-spacing:.04em;text-transform:uppercase}
+.dream-badge::before{content:'✦';font-size:8px}
+.dream-orbit{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#7c3aed;font-weight:700;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.14);padding:4px 9px;border-radius:999px}
 .param-table{font-size:11px}
 .pt-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid #f9fafb}
 .pt-row:last-child{border-bottom:none}
@@ -637,80 +644,163 @@ function stopLoadingAnim(extra){
   setTimeout(function(){ls.className="";ls.style.opacity="";ls.style.transition="";},850);
 }
 
+/* ══════ AI PROMPT 14.1 + OFFLINE DREAMS ══════ */
+function calcAge(p){
+  var now=new Date(),age=now.getFullYear()-p.y;
+  var m=now.getMonth()+1,d=now.getDate();
+  if(m<p.m||(m===p.m&&d<p.d))age--;
+  return Math.max(0,age);
+}
+function getGeneration(y){
+  if(y>=2013)return "Поколение Альфа";
+  if(y>=1997)return "Поколение Z";
+  if(y>=1981)return "миллениал";
+  if(y>=1965)return "поколение X";
+  if(y>=1946)return "бэби-бумер";
+  return "старшее поколение";
+}
+function personLine(label,p,w,c,ye){
+  return label+": "+p.d+"."+p.m+"."+p.y+" ("+calcAge(p)+" лет, "+getGeneration(p.y)+") | западный знак: "+w.name+", стихия "+w.el+", модальность "+w.mod+", управитель "+w.ruler+", камень "+w.gem+", девиз «"+w.motto+"» | китайский знак: "+c.name+", стихия года "+c.baseEl+", "+c.yy+", элемент года "+ye+" | сильные черты: "+w.traits.join(", ")+"; тени: "+w.shadow.join(", ")+".";
+}
+function buildAIPrompt(b){
+  var g1label=gGender[1]==="m"?"Мужчина":"Женщина",g2label=gGender[2]==="f"?"Женщина":"Мужчина";
+  var gap=Math.abs(calcAge(b.p1)-calcAge(b.p2));
+  return "Ты — современный астролог-психолог и поэтичный стратег отношений. Сделай персональный разбор пары глубоко, тепло и практически полезно.\n"
+    +"Не пиши общие клише. Каждый вывод должен опираться на пол, возраст/поколение, западный знак, стихию, модальность, китайский знак и стихию года.\n"
+    +"Тон: русский язык, красивый, образный, но ясный. Меньше мистического тумана, больше точных наблюдений и применимых советов.\n\n"
+    +"Данные пары:\n"
+    +personLine(g1label,b.p1,b.w1,b.c1,b.ye1)+"\n"
+    +personLine(g2label,b.p2,b.w2,b.c2,b.ye2)+"\n"
+    +"Возрастная разница: "+gap+" лет. Общая совместимость: "+b.overall+"%.\n"
+    +"Расчётные параметры: стихии — "+b.ec.label+" ("+b.ec.score+"%, "+b.ec.desc+"); модальности — "+b.w1.mod+" + "+b.w2.mod+" ("+b.mc.score+"%, "+b.mc.note+"); китайский союз — "+b.cc.label+" ("+b.cc.score+"%, "+b.cc.desc+"); западный аспект — "+b.asp.name+" ("+b.asp.score+"%, "+b.asp.desc+").\n\n"
+    +"Особые требования:\n"
+    +"1. В p1_soul и p2_soul дай психологический портрет именно этого человека в отношениях: как любит, чего боится, как восстанавливается.\n"
+    +"2. В gender_role учитывай выбранный пол без стереотипов: опиши роль как энергию поведения, инициативы, заботы, границ и близости.\n"
+    +"3. В year_influence свяжи китайский знак, стихию года и поколенческий контекст.\n"
+    +"4. В dreams подбери мечты пары по их знакам: украшения, автомобиль, дом, путешествия, ресторан и хобби должны звучать конкретно и вкусно, как персональная подборка.\n"
+    +"5. practical_advice — три коротких совета через точку с запятой: разговор, быт/деньги, страсть/ритуалы.\n\n"
+    +"Ответь СТРОГО валидным JSON без markdown и без текста вокруг. Схема:\n"
+    +'{"union_title":"название 5-7 слов","union_myth":"метафора 2 предложения","p1_soul":"портрет '+g1label+' 3 предложения","p2_soul":"портрет '+g2label+' 3 предложения","p1_year_influence":"год '+b.ye1+' 2 предложения","p2_year_influence":"год '+b.ye2+' 2 предложения","p1_gender_role":"роль '+g1label+' в союзе 2 предложения","p2_gender_role":"роль '+g2label+' в союзе 2 предложения","synergies":[{"title":"","desc":""},{"title":"","desc":""},{"title":"","desc":""},{"title":"","desc":""}],"tensions":[{"title":"","desc":""},{"title":"","desc":""},{"title":"","desc":""}],"love_score":75,"trust_score":80,"growth_score":70,"passion_score":85,"love_note":"2 предложения","trust_note":"2 предложения","growth_note":"2 предложения","karma_message":"3-4 предложения","dreams":{"jewels":"украшения для неё или символический талисман пары","car":"автомобили пары","home":"идеальный дом пары","travel":"2-3 места для путешествий","restaurant":"тип ресторана и кухни","hobby":"2-3 общих хобби"},"practical_advice":"совет1; совет2; совет3","power_word":"слово силы"}';
+}
+function makeOfflineDreams(b){
+  var fire=b.w1.el==="Огонь"||b.w2.el==="Огонь",water=b.w1.el==="Вода"||b.w2.el==="Вода",earth=b.w1.el==="Земля"||b.w2.el==="Земля",air=b.w1.el==="Воздух"||b.w2.el==="Воздух";
+  var jewels=water?"лунный камень, жемчуг или серебряный кулон с мягким блеском":fire?"рубин, гранат или золото с выразительной геометрией":earth?"изумруд, гранат или тактильные украшения с природной фактурой":"аметист, лазурит или лёгкий дизайнерский талисман";
+  var car=earth?"надёжный премиальный кроссовер для спокойных поездок и статуса":fire?"динамичное купе или яркий электрокар, где дорога становится приключением":water?"тихий комфортный седан с мягким салоном для ночных разговоров":"умный городской электрокар для спонтанных маршрутов";
+  var home=earth?"дом с большой кухней, деревом, камнем и ощущением прочного тыла":water?"светлая квартира у воды или дом с ванной-спа и мягкими тканями":fire?"пространство с камином, открытой гостиной и местом для праздников":"лофт с библиотекой, видом на город и гибким рабочим пространством";
+  var travel=air?"Барселона, Амстердам и короткие перелёты туда, где много разговоров и искусства":water?"Бали, Стамбул у Босфора или северное сияние в стеклянном домике":fire?"Исландия, Марракеш или Рим — маршруты с драйвом и вкусом победы":"Тоскана, Киото или швейцарские озёра — красота, ритм и качество";
+  var restaurant=water?"камерный ресторан с морепродуктами, свечами и музыкой без спешки":fire?"открытая кухня, гриль, специи и место, где вечер похож на сцену":earth?"фермерская кухня, хорошее вино, честные продукты и безупречный сервис":"паназиатский или авторский ресторан, где каждое блюдо можно обсуждать";
+  var hobby=air?"танцевальные вечера, квизы, курсы языка или совместный подкаст":water?"фото-прогулки, керамика, музыка, плавание или домашние ритуалы":fire?"путешествия на выходные, спорт, концерты и смелые маленькие вызовы":"сад, интерьер, гастрономия, винные дегустации или парный wellness";
+  return{jewels:jewels,car:car,home:home,travel:travel,restaurant:restaurant,hobby:hobby,_offline:true};
+}
+function parseAIResponse(data){
+  if(!data||!data.choices||!data.choices[0]||!data.choices[0].message)return null;
+  var txt=data.choices[0].message.content||"";
+  txt=txt.replace(/```json|```/g,"").trim();
+  var a=txt.indexOf("{"),z=txt.lastIndexOf("}");
+  if(a>=0&&z>a)txt=txt.slice(a,z+1);
+  return JSON.parse(txt);
+}
+function renderDreams(d,offline){
+  if(!d)return;
+  var dreamsList=[
+    {icon:"💎",title:"Украшения и талисманы",text:d.jewels||"",col:"#ec4899",bg:"rgba(236,72,153,.12)"},
+    {icon:"🚗",title:"Автомобили пары",text:d.car||"",col:"#3b82f6",bg:"rgba(59,130,246,.12)"},
+    {icon:"🏡",title:"Идеальный дом",text:d.home||"",col:"#10B981",bg:"rgba(16,185,129,.12)"},
+    {icon:"✈️",title:"Путешествия мечты",text:d.travel||"",col:"#F59E0B",bg:"rgba(245,158,11,.13)"},
+    {icon:"🍽️",title:"Ресторан и кухня",text:d.restaurant||"",col:"#a855f7",bg:"rgba(168,85,247,.12)"},
+    {icon:"🎯",title:"Общие увлечения",text:d.hobby||"",col:"#06B6D4",bg:"rgba(6,182,212,.12)"}
+  ];
+  var dh=offline?'<div style="padding:12px 16px 0"><span class="dream-orbit">✨ Offline Dreams · персонально по знакам</span></div>':"";
+  for(var i=0;i<dreamsList.length;i++){
+    var dm=dreamsList[i];
+    dh+='<div class="dream-item" style="--di:'+(i*.06)+'s"><div class="dream-icon" style="--dbg:'+dm.bg+'">'+dm.icon+'</div><div><div class="dream-title">'+esc(dm.title)+'</div><div class="dream-text">'+esc(dm.text)+'</div><span class="dream-badge" style="color:'+dm.col+';background:'+dm.bg+';border:1px solid '+dm.col+'40">'+(offline?'Offline по знакам':'По знакам')+'</span></div></div>';
+  }
+  document.getElementById("dreams_body").innerHTML=dh;
+  var card=document.getElementById("dreams_card");
+  card.className="dreams-card"+(offline?" offline":"");
+  card.style.display="block";
+}
 /* ══════ MAIN ══════ */
 var gBASE={};
 function analyze(){
-  var dv1=document.getElementById("d1").value,dv2=document.getElementById("d2").value;
+  var btn=document.getElementById("btnMain");
   var errEl=document.getElementById("err");
-  if(!dv1||!dv2){errEl.textContent="Введите обе даты рождения";errEl.style.display="block";return;}
-  errEl.style.display="none";
-  var p1=parseDate(dv1),p2=parseDate(dv2);
-  var w1=getW(p1.m,p1.d),w2=getW(p2.m,p2.d);
-  var c1=getC(p1.y,p1.m,p1.d),c2=getC(p2.y,p2.m,p2.d);
-  var ye1=getYE(p1.y),ye2=getYE(p2.y);
-  var ec=getEC(w1.el,w2.el),mc=getMC(w1.mod,w2.mod),cc=getCHC(c1.name,c2.name),asp=getAsp(w1.name,w2.name);
-  var overall=Math.round(ec.score*.3+cc.score*.3+mc.score*.2+asp.score*.2);
-  gBASE={p1:p1,p2:p2,w1:w1,w2:w2,c1:c1,c2:c2,ye1:ye1,ye2:ye2,ec:ec,mc:mc,cc:cc,asp:asp,overall:overall};
-  oPool=buildOraclePool(w1,c1,w2,c2,overall);
+  try{
+    if(btn.disabled)return;
+    var dv1=document.getElementById("d1").value,dv2=document.getElementById("d2").value;
+    if(!dv1||!dv2){errEl.textContent="Введите обе даты рождения";errEl.style.display="block";return;}
+    errEl.style.display="none";
+    var p1=parseDate(dv1),p2=parseDate(dv2);
+    var w1=getW(p1.m,p1.d),w2=getW(p2.m,p2.d);
+    var c1=getC(p1.y,p1.m,p1.d),c2=getC(p2.y,p2.m,p2.d);
+    var ye1=getYE(p1.y),ye2=getYE(p2.y);
+    var ec=getEC(w1.el,w2.el),mc=getMC(w1.mod,w2.mod),cc=getCHC(c1.name,c2.name),asp=getAsp(w1.name,w2.name);
+    var overall=Math.round(ec.score*.3+cc.score*.3+mc.score*.2+asp.score*.2);
+    gBASE={p1:p1,p2:p2,w1:w1,w2:w2,c1:c1,c2:c2,ye1:ye1,ye2:ye2,ec:ec,mc:mc,cc:cc,asp:asp,overall:overall};
+    oPool=buildOraclePool(w1,c1,w2,c2,overall);
 
-  var r=document.getElementById("btnMain").getBoundingClientRect();
-  spawnParticles(r.left+r.width/2,r.top+r.height/2,18);
+    var r=btn.getBoundingClientRect();
+    spawnParticles(r.left+r.width/2,r.top+r.height/2,18);
 
-  var btn=document.getElementById("btnMain");btn.disabled=true;
-  var ints=startLoadingAnim();
-  renderStaticAll(gBASE);
+    btn.disabled=true;
+    btn.innerHTML='<span class="btn-shimmer"></span><span class="btn-pulse-ring"></span>🔮 Считаем слияние...';
+    var ints=startLoadingAnim();
+    renderStaticAll(gBASE);
 
-  var g1label=gGender[1]==="m"?"Мужчина":"Женщина",g2label=gGender[2]==="f"?"Женщина":"Мужчина";
-  var prompt="Ты мастер астрологии. Анализ пары:\n"
-    +g1label+": "+p1.d+"."+p1.m+"."+p1.y+" | "+w1.name+"("+w1.el+","+w1.mod+") | "+c1.name+"("+c1.baseEl+","+c1.yy+") | год:"+ye1+"\n"
-    +g2label+": "+p2.d+"."+p2.m+"."+p2.y+" | "+w2.name+"("+w2.el+","+w2.mod+") | "+c2.name+"("+c2.baseEl+","+c2.yy+") | год:"+ye2+"\n"
-    +"Параметры: "+ec.label+"("+ec.score+"%), "+cc.label+"("+cc.score+"%), "+asp.name+"("+asp.score+"%)\n"
-    +"Ответь СТРОГО JSON без markdown:\n"
-    +'{"union_title":"название 5-7 слов","union_myth":"метафора 2 предл","p1_soul":"портрет '+g1label+' 3 предл","p2_soul":"портрет '+g2label+' 3 предл","p1_year_influence":"год '+ye1+' 2 предл","p2_year_influence":"год '+ye2+' 2 предл","p1_gender_role":"роль '+g1label+' в союзе 2 предл","p2_gender_role":"роль '+g2label+' в союзе 2 предл","synergies":[{"title":"","desc":""},{"title":"","desc":""},{"title":"","desc":""},{"title":"","desc":""}],"tensions":[{"title":"","desc":""},{"title":"","desc":""},{"title":"","desc":""}],"love_score":75,"trust_score":80,"growth_score":70,"passion_score":85,"love_note":"2 предл","trust_note":"2 предл","growth_note":"2 предл","karma_message":"3-4 предл","dreams":{"jewels":"украшения для неё","car":"автомобили пары","home":"идеальный дом пары","travel":"2-3 места для путешествий","restaurant":"тип ресторана и кухни","hobby":"2-3 общих хобби"},"practical_advice":"совет1; совет2; совет3","power_word":"слово"}';
+    var prompt=buildAIPrompt(gBASE);
+    var body={model:GROQ_MODEL,temperature:0.86,max_tokens:2800,messages:[{role:"system",content:"Ты возвращаешь только валидный JSON по схеме пользователя. Без markdown, без пояснений, без лишних ключей."},{role:"user",content:prompt}]};
+    var headers={"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY};
+    var opts={method:"POST",headers:headers,body:JSON.stringify(body)};
+    var done=false;
 
-  var body={model:GROQ_MODEL,temperature:0.8,max_tokens:2400,messages:[{role:"system",content:"Отвечай ТОЛЬКО валидным JSON без markdown."},{role:"user",content:prompt}]};
-  var headers={"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY};
-  var opts={method:"POST",headers:headers,body:JSON.stringify(body)};
-
-  function finish(ai){
-    stopLoadingAnim(ints);
-    btn.disabled=false;
-    btn.innerHTML='<span class="btn-shimmer"></span><span class="btn-pulse-ring"></span>🔮 Рассчитать заново';
-    document.getElementById("result").className="result show";
-    document.getElementById("btnOracle").style.display="block";
-    drawRing(overall);
-    buildKarmaStars();
-    if(ai){try{renderAI(ai,gBASE);}catch(e){}}
-    else{document.getElementById("union_title").textContent="Базовый анализ завершён";document.getElementById("power_word").textContent="✨ Союз";}
-    try{document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}
-    spawnParticles(window.innerWidth/2,window.innerHeight/2,25);
-  }
-
-  // Прямой запрос
-  doFetch(GROQ_URL,opts,function(err,data){
-    if(!err&&data&&data.choices&&data.choices[0]){
-      try{var txt=data.choices[0].message.content||"";finish(JSON.parse(txt.replace(/```json|```/g,"").trim()));}
-      catch(e){finish(null);}
-      return;
-    }
-    // Прокси 1
-    doFetch(PROXIES[0]+encodeURIComponent(GROQ_URL),opts,function(err2,data2){
-      if(!err2&&data2&&data2.choices&&data2.choices[0]){
-        try{var txt=data2.choices[0].message.content||"";finish(JSON.parse(txt.replace(/```json|```/g,"").trim()));}
-        catch(e){finish(null);}
-        return;
+    function finish(ai,offlineDreams){
+      if(done)return;
+      done=true;
+      clearTimeout(aiTimeout);
+      stopLoadingAnim(ints);
+      btn.disabled=false;
+      btn.innerHTML='<span class="btn-shimmer"></span><span class="btn-pulse-ring"></span>🔮 Рассчитать заново';
+      document.getElementById("result").className="result show";
+      document.getElementById("btnOracle").style.display="block";
+      drawRing(overall);
+      buildKarmaStars();
+      if(ai){try{renderAI(ai,gBASE);}catch(e){renderDreams(offlineDreams||makeOfflineDreams(gBASE),true);}}
+      else{
+        document.getElementById("union_title").textContent="Базовый анализ завершён";
+        document.getElementById("power_word").textContent="✨ Союз";
+        renderDreams(offlineDreams||makeOfflineDreams(gBASE),true);
       }
-      // Прокси 2
-      doFetch(PROXIES[1]+encodeURIComponent(GROQ_URL),opts,function(err3,data3){
-        if(!err3&&data3&&data3.choices&&data3.choices[0]){
-          try{var txt=data3.choices[0].message.content||"";finish(JSON.parse(txt.replace(/```json|```/g,"").trim()));}
-          catch(e){finish(null);}
-        }else{finish(null);}
+      try{document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}
+      spawnParticles(window.innerWidth/2,window.innerHeight/2,25);
+    }
+
+    var aiTimeout=setTimeout(function(){finish(null,makeOfflineDreams(gBASE));},26500);
+
+    function tryResponse(err,data,next){
+      if(done)return;
+      if(!err&&data){
+        try{finish(parseAIResponse(data),null);return;}catch(e){}
+      }
+      if(next)next();else finish(null,makeOfflineDreams(gBASE));
+    }
+
+    doFetch(GROQ_URL,opts,function(err,data){
+      tryResponse(err,data,function(){
+        doFetch(PROXIES[0]+encodeURIComponent(GROQ_URL),opts,function(err2,data2){
+          tryResponse(err2,data2,function(){
+            doFetch(PROXIES[1]+encodeURIComponent(GROQ_URL),opts,function(err3,data3){
+              tryResponse(err3,data3,null);
+            });
+          });
+        });
       });
     });
-  });
+  }catch(e){
+    if(btn)btn.disabled=false;
+    if(errEl){errEl.textContent="Не удалось рассчитать. Проверьте даты и попробуйте ещё раз.";errEl.style.display="block";}
+    try{stopLoadingAnim();}catch(x){}
+  }
 }
-
 /* ══════ RENDER STATIC ══════ */
 function renderStaticAll(b){
   var g1label=gGender[1]==="m"?"Мужчина":"Женщина",g2label=gGender[2]==="f"?"Женщина":"Мужчина";
@@ -795,24 +885,7 @@ function renderAI(ai,b){
   if(ai.synergies){var sh="";for(var i=0;i<ai.synergies.length;i++){var s=ai.synergies[i];sh+='<div class="compat-item"><div class="ci-num" style="background:linear-gradient(135deg,#10B981,#059669)">'+(i+1)+'</div><div><div class="ci-title">'+esc(s.title)+'</div><div class="ci-desc">'+esc(s.desc)+'</div></div></div>';}document.getElementById("syn_body").innerHTML=sh;}
   if(ai.tensions){var th="";for(var i=0;i<ai.tensions.length;i++){var t=ai.tensions[i];th+='<div class="compat-item"><div class="ci-num" style="background:linear-gradient(135deg,#F59E0B,#d97706)">'+(i+1)+'</div><div><div class="ci-title">'+esc(t.title)+'</div><div class="ci-desc">'+esc(t.desc)+'</div></div></div>';}document.getElementById("ten_body").innerHTML=th;}
   if(ai.karma_message){document.getElementById("karma_text").textContent=ai.karma_message;document.getElementById("karma_card").style.display="block";}
-  if(ai.dreams){
-    var d=ai.dreams;
-    var dreamsList=[
-      {icon:"💎",title:"Украшения для неё",text:d.jewels||"",col:"#ec4899",bg:"rgba(236,72,153,.1)"},
-      {icon:"🚗",title:"Автомобили пары",text:d.car||"",col:"#3b82f6",bg:"rgba(59,130,246,.1)"},
-      {icon:"🏡",title:"Идеальный дом",text:d.home||"",col:"#10B981",bg:"rgba(16,185,129,.1)"},
-      {icon:"✈️",title:"Путешествия мечты",text:d.travel||"",col:"#F59E0B",bg:"rgba(245,158,11,.1)"},
-      {icon:"🍽️",title:"Ресторан и кухня",text:d.restaurant||"",col:"#a855f7",bg:"rgba(168,85,247,.1)"},
-      {icon:"🎯",title:"Общие увлечения",text:d.hobby||"",col:"#06B6D4",bg:"rgba(6,182,212,.1)"}
-    ];
-    var dh="";
-    for(var i=0;i<dreamsList.length;i++){
-      var dm=dreamsList[i];
-      dh+='<div class="dream-item"><div class="dream-icon">'+dm.icon+'</div><div><div class="dream-title">'+esc(dm.title)+'</div><div class="dream-text">'+esc(dm.text)+'</div><span class="dream-badge" style="color:'+dm.col+';background:'+dm.bg+';border:1px solid '+dm.col+'40">По знакам</span></div></div>';
-    }
-    document.getElementById("dreams_body").innerHTML=dh;
-    document.getElementById("dreams_card").style.display="block";
-  }
+  if(ai.dreams){renderDreams(ai.dreams,!!ai.dreams._offline);}
 }
 </script>
 </body>
