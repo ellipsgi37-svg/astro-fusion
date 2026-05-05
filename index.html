@@ -18,84 +18,97 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 @keyframes header-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
 .header h1{font-size:24px;font-weight:200;letter-spacing:3px;text-shadow:0 0 30px rgba(196,181,253,.7);text-transform:uppercase}
 .header p{font-size:10px;color:rgba(196,181,253,.5);margin-top:6px;letter-spacing:2px;text-transform:uppercase}
+
+/* INPUT */
 .input-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.person-card{border-radius:20px;padding:14px;border:1px solid;backdrop-filter:blur(15px);transition:all .3s}
-.p1{border-color:rgba(124,58,237,.4);background:linear-gradient(135deg,rgba(124,58,237,.1),rgba(30,27,75,.3))}
-.p2{border-color:rgba(219,39,119,.4);background:linear-gradient(135deg,rgba(219,39,119,.1),rgba(75,27,60,.3))}
-.person-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px;color:rgba(196,181,253,.7)}
+.person-card{border-radius:20px;padding:14px;border:1px solid;backdrop-filter:blur(15px)}
+.p1{border-color:rgba(96,165,250,.4);background:linear-gradient(135deg,rgba(59,130,246,.1),rgba(30,27,75,.3))}
+.p2{border-color:rgba(244,114,182,.4);background:linear-gradient(135deg,rgba(236,72,153,.1),rgba(75,27,60,.3))}
+.person-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px}
+.p1 .person-label{color:rgba(147,197,253,.8)}
+.p2 .person-label{color:rgba(251,182,206,.8)}
+
+/* GENDER */
+.gender-row{display:flex;gap:5px;margin-bottom:8px}
+.g-btn{flex:1;padding:6px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);font-size:11px;font-weight:600;cursor:pointer;text-align:center}
+.g-btn.active-m{background:linear-gradient(135deg,rgba(59,130,246,.4),rgba(37,99,235,.4));border-color:rgba(96,165,250,.6);color:#93c5fd}
+.g-btn.active-f{background:linear-gradient(135deg,rgba(236,72,153,.4),rgba(190,24,93,.4));border-color:rgba(244,114,182,.6);color:#fbb6ce}
+
 input[type=date]{width:100%;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;font-size:13px;outline:none;background:rgba(255,255,255,.92);color:#1f2937;-webkit-appearance:none}
-input[type=date]:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.2)}
 .sign-mini{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.sign-box{background:rgba(255,255,255,.88);border-radius:12px;padding:8px 5px;text-align:center;border:1px solid rgba(255,255,255,.3)}
+.sign-box{background:rgba(255,255,255,.88);border-radius:12px;padding:8px 5px;text-align:center}
 .sign-box .sym{font-size:24px;display:block}
 .sign-box .sname{font-weight:700;font-size:11px;color:#1f2937}
 .sign-box .sinfo{font-size:9px;color:#9ca3af}
-.btn-main{width:100%;padding:17px;border-radius:20px;border:none;color:#fff;font-size:16px;font-weight:600;cursor:pointer;position:relative;overflow:hidden;margin-bottom:10px;transition:transform .15s;background:linear-gradient(135deg,#7c3aed,#a855f7,#db2777);background-size:200% 200%;animation:btn-gradient 4s ease infinite;box-shadow:0 0 30px rgba(168,85,247,.5),0 4px 20px rgba(0,0,0,.3)}
+
+/* BUTTONS */
+.btn-main{width:100%;padding:17px;border-radius:20px;border:none;color:#fff;font-size:16px;font-weight:600;cursor:pointer;position:relative;overflow:hidden;margin-bottom:10px;background:linear-gradient(135deg,#7c3aed,#a855f7,#db2777);background-size:200% 200%;animation:btn-gradient 4s ease infinite;box-shadow:0 0 30px rgba(168,85,247,.5),0 4px 20px rgba(0,0,0,.3)}
 @keyframes btn-gradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.btn-main:active{transform:scale(.97)}
+.btn-main:active{opacity:.8}
 .btn-main:disabled{opacity:.6;cursor:not-allowed;animation:none}
 .btn-shimmer{position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:shimmer 3s ease-in-out infinite}
 @keyframes shimmer{0%{left:-100%}100%{left:200%}}
 .btn-pulse-ring{position:absolute;inset:-2px;border-radius:22px;border:2px solid rgba(196,181,253,0);animation:btn-ring-pulse 2.5s ease-out infinite}
-@keyframes btn-ring-pulse{0%{border-color:rgba(196,181,253,.6);transform:scale(1)}70%{border-color:rgba(196,181,253,0);transform:scale(1.04)}100%{border-color:rgba(196,181,253,0)}}
-.btn-oracle{width:100%;padding:16px;border-radius:20px;border:none;color:#fff;font-size:15px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,#1e1b4b,#2d1b69,#4c1d95,#2d1b69,#1e1b4b);background-size:300% 300%;animation:oracle-gradient 5s ease infinite;box-shadow:0 0 25px rgba(124,58,237,.4);transition:transform .15s;margin-bottom:14px;display:none;position:relative;overflow:hidden}
+@keyframes btn-ring-pulse{0%{border-color:rgba(196,181,253,.6)}70%,100%{border-color:rgba(196,181,253,0);transform:scale(1.04)}}
+
+.btn-oracle{width:100%;padding:16px;border-radius:20px;border:none;color:#fff;font-size:15px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,#1e1b4b,#2d1b69,#4c1d95,#2d1b69,#1e1b4b);background-size:300% 300%;animation:oracle-gradient 5s ease infinite;box-shadow:0 0 25px rgba(124,58,237,.4);margin-bottom:14px;display:none;position:relative;overflow:hidden}
 @keyframes oracle-gradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.btn-oracle:active{transform:scale(.97)}
+.btn-oracle:active{opacity:.8}
 .oracle-shimmer{position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(196,181,253,.2),transparent);animation:shimmer 3.5s ease-in-out infinite 1s}
 .oracle-border-glow{position:absolute;inset:0;border-radius:20px;border:1px solid rgba(196,181,253,.3);animation:oracle-border 3s ease-in-out infinite}
-@keyframes oracle-border{0%,100%{border-color:rgba(196,181,253,.2)}50%{border-color:rgba(196,181,253,.6);box-shadow:inset 0 0 15px rgba(196,181,253,.08)}}
+@keyframes oracle-border{0%,100%{border-color:rgba(196,181,253,.2)}50%{border-color:rgba(196,181,253,.6)}}
 .oracle-rune{position:absolute;font-size:12px;color:rgba(196,181,253,.35);animation:rune-float var(--rd,3s) ease-in-out infinite var(--rdelay,0s)}
 @keyframes rune-float{0%,100%{transform:translateY(0) rotate(0deg);opacity:.2}50%{transform:translateY(-5px) rotate(10deg);opacity:.5}}
 .oracle-pulse-ring{position:absolute;inset:-2px;border-radius:22px;border:2px solid rgba(196,181,253,0);animation:btn-ring-pulse 3s ease-out infinite 1.5s}
+
 .error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#fca5a5;padding:10px 14px;border-radius:14px;font-size:13px;text-align:center;margin-bottom:12px;display:none}
 
 /* LOADING */
 #loadingScreen{display:none;position:fixed;inset:0;z-index:500;background:rgba(10,0,21,.97);align-items:center;justify-content:center;flex-direction:column}
 #loadingScreen.show{display:flex}
-.ls-title{color:#c4b5fd;font-size:14px;font-weight:300;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;animation:fade-pulse 1.5s ease-in-out infinite}
+.ls-title{color:#c4b5fd;font-size:14px;font-weight:300;letter-spacing:3px;text-transform:uppercase;margin-bottom:30px;animation:fade-pulse 1.5s ease-in-out infinite}
 @keyframes fade-pulse{0%,100%{opacity:.5}50%{opacity:1}}
-
-/* ZODIAC WHEEL — заменяет кости */
-.zwheel{position:relative;width:200px;height:200px;margin-bottom:20px;flex-shrink:0}
-.zw-c1{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(196,181,253,.2);animation:zwr 18s linear infinite}
-.zw-c2{position:absolute;inset:22px;border-radius:50%;border:1px dashed rgba(196,181,253,.12);animation:zwr 12s linear infinite reverse}
-.zw-c3{position:absolute;inset:44px;border-radius:50%;border:1px solid rgba(196,181,253,.07);animation:zwr 8s linear infinite}
-@keyframes zwr{to{transform:rotate(360deg)}}
-.zw-glow{position:absolute;inset:40px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.25),transparent 70%);animation:zw-breathe 2s ease-in-out infinite}
-@keyframes zw-breathe{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
-.zw-core{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.zw-sym{font-size:30px;animation:zw-pulse 2s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(196,181,253,.8));z-index:2}
-@keyframes zw-pulse{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.12) rotate(3deg)}}
-.zs{position:absolute;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:14px;border-radius:50%;background:rgba(196,181,253,.06);border:1px solid rgba(196,181,253,.18);color:rgba(196,181,253,.6);transition:color .1s,background .1s,box-shadow .1s}
-.zs.lit{color:#fff;background:rgba(168,85,247,.35);border-color:rgba(196,181,253,.6);box-shadow:0 0 12px rgba(168,85,247,.7)}
-
-.ai-brain{font-size:38px;margin-bottom:8px;animation:brain-think .8s ease-in-out infinite alternate;filter:drop-shadow(0 0 12px rgba(196,181,253,.6))}
+.zodiac-ring{position:relative;width:200px;height:200px;margin-bottom:20px}
+.zr-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:36px;animation:center-spin 3s ease-in-out infinite alternate;filter:drop-shadow(0 0 15px rgba(196,181,253,.8))}
+@keyframes center-spin{0%{transform:translate(-50%,-50%) rotate(-15deg) scale(.9)}100%{transform:translate(-50%,-50%) rotate(15deg) scale(1.1)}}
+.zr-sign{position:absolute;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:15px;border-radius:50%;background:rgba(196,181,253,.08);border:1px solid rgba(196,181,253,.2);color:rgba(196,181,253,.7);transition:all .15s}
+.zr-sign.lit{color:#fff;background:rgba(168,85,247,.4);border-color:rgba(196,181,253,.7);box-shadow:0 0 12px rgba(168,85,247,.8)}
+.zr-ring-circle{position:absolute;inset:10px;border-radius:50%;border:1px solid rgba(196,181,253,.2);animation:ring-rotate 12s linear infinite}
+.zr-ring-circle2{position:absolute;inset:30px;border-radius:50%;border:1px dashed rgba(196,181,253,.1);animation:ring-rotate 8s linear infinite reverse}
+@keyframes ring-rotate{to{transform:rotate(360deg)}}
+.ai-brain{font-size:40px;margin-bottom:8px;animation:brain-think .8s ease-in-out infinite alternate;filter:drop-shadow(0 0 12px rgba(196,181,253,.6))}
 @keyframes brain-think{0%{transform:scale(1) rotate(-5deg)}100%{transform:scale(1.15) rotate(5deg)}}
-.ai-thoughts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.ai-thoughts{display:flex;gap:8px;margin-top:12px}
 .thought-bubble{font-size:11px;color:rgba(196,181,253,.6);padding:4px 10px;border-radius:999px;border:1px solid rgba(196,181,253,.2);animation:thought-appear 2s ease-in-out infinite}
 .thought-bubble:nth-child(1){animation-delay:0s}
 .thought-bubble:nth-child(2){animation-delay:.4s}
 .thought-bubble:nth-child(3){animation-delay:.8s}
 @keyframes thought-appear{0%,100%{opacity:.2;transform:translateY(3px)}50%{opacity:1;transform:translateY(-3px)}}
-.progress-orb{width:150px;height:7px;background:rgba(255,255,255,.07);border-radius:999px;margin-top:16px;overflow:hidden}
-.progress-fill{height:7px;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#db2777);animation:progress-stream 3s ease-in-out infinite}
-@keyframes progress-stream{0%{width:5%;margin-left:0}50%{width:75%;margin-left:0}100%{width:5%;margin-left:95%}}
-.ls-phase{font-size:11px;color:rgba(196,181,253,.35);margin-top:10px;letter-spacing:1px}
+.ls-phase{font-size:12px;color:rgba(196,181,253,.4);margin-top:16px;text-align:center;letter-spacing:1px}
+.progress-orb{width:160px;height:8px;background:rgba(255,255,255,.08);border-radius:999px;margin-top:20px;overflow:hidden}
+.progress-fill{height:8px;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#db2777);animation:progress-stream 3s ease-in-out infinite}
+@keyframes progress-stream{0%{width:0%;margin-left:0}50%{width:80%;margin-left:0}100%{width:0%;margin-left:100%}}
 
 /* RESULT */
 .result{display:none}.result.show{display:block}
 .score-card{background:rgba(255,255,255,.96);border-radius:26px;padding:24px;text-align:center;margin-bottom:14px;box-shadow:0 8px 50px rgba(0,0,0,.25);position:relative;overflow:hidden}
 .score-glow{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#7c3aed,#a855f7,#db2777,#a855f7,#7c3aed);background-size:200% 100%;animation:gradient-slide 3s linear infinite}
 @keyframes gradient-slide{to{background-position:200% 0}}
-.score-card::after{content:'';position:absolute;top:-80%;left:-50%;width:200%;height:200%;background:conic-gradient(transparent,rgba(168,85,247,.04) 90deg,transparent 180deg,rgba(219,39,119,.04) 270deg,transparent);animation:card-rotate 12s linear infinite;pointer-events:none}
+.score-card::after{content:'';position:absolute;top:-80%;left:-50%;width:200%;height:200%;background:conic-gradient(transparent 0deg,rgba(168,85,247,.04) 90deg,transparent 180deg,rgba(219,39,119,.04) 270deg,transparent 360deg);animation:card-rotate 12s linear infinite;pointer-events:none}
 @keyframes card-rotate{to{transform:rotate(360deg)}}
 .ring-wrap{display:flex;justify-content:center;margin-bottom:14px;position:relative;z-index:1}
 .union-title{font-size:17px;font-weight:600;color:#1f2937;margin-bottom:6px;position:relative;z-index:1}
 .power-badge{display:inline-block;padding:6px 20px;border-radius:999px;color:#fff;font-size:13px;font-weight:600;background:linear-gradient(135deg,#7c3aed,#db2777);margin-bottom:10px;box-shadow:0 3px 15px rgba(124,58,237,.4);position:relative;z-index:1}
 .union-myth{font-size:12px;color:#6b7280;font-style:italic;line-height:1.7;position:relative;z-index:1}
+
+/* TABS с волной */
 .tabs{display:flex;gap:3px;background:rgba(255,255,255,.07);border-radius:18px;padding:4px;margin-bottom:14px;border:1px solid rgba(255,255,255,.1)}
-.tab-btn{flex:1;padding:9px 2px;border-radius:14px;border:none;background:transparent;font-size:10px;font-weight:700;color:rgba(255,255,255,.45);cursor:pointer;transition:all .25s;letter-spacing:.3px}
+.tab-btn{flex:1;padding:9px 2px;border-radius:14px;border:none;background:transparent;font-size:10px;font-weight:700;color:rgba(255,255,255,.45);cursor:pointer;letter-spacing:.3px;position:relative;overflow:hidden}
+.tab-btn::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(196,181,253,.18),transparent);animation:tab-wave 4s ease-in-out infinite var(--tw,0s)}
+@keyframes tab-wave{0%{left:-100%}100%{left:200%}}
 .tab-btn.active{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;box-shadow:0 2px 12px rgba(124,58,237,.5)}
+.tab-btn.active::after{display:none}
+
 .section{background:rgba(255,255,255,.96);border-radius:20px;overflow:hidden;margin-bottom:12px;box-shadow:0 4px 25px rgba(0,0,0,.15)}
 .section-head{padding:13px 16px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:#374151}
 .section-body{padding:16px}
@@ -144,16 +157,27 @@ input[type=date]:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237
 .karma-title{font-size:16px;font-weight:300;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;color:#e9d5ff}
 .karma-text{font-size:13px;color:#c4b5fd;font-style:italic;line-height:1.85;position:relative;z-index:1}
 .karma-border{position:absolute;inset:0;border-radius:20px;border:1px solid rgba(196,181,253,.15);pointer-events:none}
+
+/* DREAMS */
+.dreams-card{background:#fff;border-radius:20px;overflow:hidden;margin-bottom:12px;box-shadow:0 4px 25px rgba(0,0,0,.1)}
+.dreams-head{padding:13px 16px;border-bottom:1px solid #f3f4f6;font-weight:600;font-size:13px;color:#374151;background:linear-gradient(135deg,rgba(124,58,237,.05),rgba(219,39,119,.05))}
+.dream-item{padding:12px 16px;border-bottom:1px solid #f9fafb;display:flex;gap:12px;align-items:flex-start}
+.dream-item:last-child{border-bottom:none}
+.dream-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.dream-title{font-size:12px;font-weight:700;color:#374151;margin-bottom:3px}
+.dream-text{font-size:11px;color:#6b7280;line-height:1.6}
+.dream-badge{display:inline-block;font-size:9px;padding:2px 7px;border-radius:999px;font-weight:600;margin-top:4px}
+
 .param-table{font-size:11px}
 .pt-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid #f9fafb}
 .pt-row:last-child{border-bottom:none}
 .pt-label{color:#9ca3af;font-weight:500}
-.pt-v1{text-align:center;font-weight:600;color:#7c3aed}
-.pt-v2{text-align:center;font-weight:600;color:#db2777}
+.pt-v1{text-align:center;font-weight:600;color:#3b82f6}
+.pt-v2{text-align:center;font-weight:600;color:#ec4899}
 
 /* ORACLE */
 .oracle-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(12px)}
-.oracle-modal{background:linear-gradient(160deg,#0f0c29,#1e1b4b 40%,#2d1b69 70%,#1a0a2e);border:1px solid rgba(196,181,253,.2);border-radius:28px;max-width:480px;width:100%;max-height:88vh;overflow-y:auto;position:relative;box-shadow:0 0 80px rgba(124,58,237,.5),inset 0 1px 0 rgba(255,255,255,.07);animation:modal-conjure .5s cubic-bezier(.175,.885,.32,1.275)}
+.oracle-modal{background:linear-gradient(160deg,#0f0c29 0%,#1e1b4b 40%,#2d1b69 70%,#1a0a2e 100%);border:1px solid rgba(196,181,253,.2);border-radius:28px;max-width:480px;width:100%;max-height:88vh;overflow-y:auto;position:relative;box-shadow:0 0 80px rgba(124,58,237,.5),inset 0 1px 0 rgba(255,255,255,.07);animation:modal-conjure .5s cubic-bezier(.175,.885,.32,1.275)}
 @keyframes modal-conjure{0%{opacity:0;transform:scale(.7) translateY(30px) rotate(-5deg)}60%{transform:scale(1.03) translateY(-5px) rotate(1deg)}100%{opacity:1;transform:scale(1) translateY(0) rotate(0deg)}}
 .oracle-particles-wrap{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:28px}
 .op{position:absolute;font-size:var(--fs);animation:op-float var(--d) ease-in-out infinite var(--delay);opacity:.15}
@@ -163,7 +187,7 @@ input[type=date]:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237
 .oracle-header{padding:32px 24px 0;text-align:center;position:relative}
 .oracle-crystal-wrap{position:relative;display:inline-block;margin-bottom:10px}
 .oracle-crystal{font-size:56px;display:block;filter:drop-shadow(0 0 20px rgba(196,181,253,.7));animation:crystal-pulse 2s ease-in-out infinite}
-@keyframes crystal-pulse{0%,100%{transform:scale(1) rotate(-3deg);filter:drop-shadow(0 0 15px rgba(196,181,253,.5))}50%{transform:scale(1.1) rotate(3deg);filter:drop-shadow(0 0 30px rgba(196,181,253,1))}}
+@keyframes crystal-pulse{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.1) rotate(3deg);filter:drop-shadow(0 0 30px rgba(196,181,253,1))}}
 .oracle-ring{position:absolute;inset:-15px;border-radius:50%;border:1px solid rgba(196,181,253,.2);animation:oracle-ring-spin 4s linear infinite}
 .oracle-ring2{position:absolute;inset:-25px;border-radius:50%;border:1px dashed rgba(196,181,253,.1);animation:oracle-ring-spin 7s linear infinite reverse}
 @keyframes oracle-ring-spin{to{transform:rotate(360deg)}}
@@ -179,15 +203,19 @@ input[type=date]:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237
 .oracle-mood-icons{font-size:18px;letter-spacing:6px;margin-bottom:12px;animation:mood-wave .8s ease-in-out infinite alternate;text-align:center}
 @keyframes mood-wave{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 .oracle-text{color:#ddd6fe;font-size:13px;line-height:1.9;white-space:pre-line}
+/* Шкала 3 шага */
+.o-steps-wrap{padding:8px 24px 4px;text-align:center}
+.o-step-label{font-size:10px;color:rgba(196,181,253,.35);letter-spacing:1px;margin-bottom:6px}
+.o-steps{display:flex;justify-content:center;gap:8px;align-items:center}
+.o-step{width:32px;height:6px;border-radius:3px;background:rgba(196,181,253,.15);position:relative;overflow:hidden}
+.o-step.done{background:rgba(196,181,253,.4)}
+.o-step.active{background:linear-gradient(90deg,#7c3aed,#db2777);box-shadow:0 0 8px rgba(124,58,237,.5)}
+.o-step.active::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:shimmer 1.5s ease-in-out infinite}
 .oracle-footer{padding:12px 24px 24px;display:flex;gap:8px}
-.oracle-btn{flex:1;padding:13px;border-radius:16px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.oracle-btn{flex:1;padding:13px;border-radius:16px;border:none;font-size:13px;font-weight:600;cursor:pointer}
 .oracle-btn-next{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;box-shadow:0 4px 20px rgba(124,58,237,.4)}
-.oracle-btn-next:hover{transform:translateY(-2px)}
 .oracle-btn-close{background:rgba(255,255,255,.06);color:#c4b5fd;border:1px solid rgba(196,181,253,.15)}
-.oracle-progress{display:flex;justify-content:center;gap:5px;padding:8px 0;align-items:center}
-.op-dot{width:6px;height:6px;border-radius:50%;background:rgba(196,181,253,.2);transition:all .3s}
-.op-dot.active{width:18px;border-radius:3px;background:linear-gradient(90deg,#7c3aed,#db2777)}
-.oracle-counter-text{text-align:center;font-size:10px;color:rgba(196,181,253,.3);margin-bottom:4px;letter-spacing:1px}
+
 .particle{position:fixed;pointer-events:none;z-index:9999;animation:pfx var(--dur) ease-out forwards}
 @keyframes pfx{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0) rotate(var(--rot))}}
 .footer{text-align:center;font-size:10px;color:rgba(196,181,253,.2);margin-top:24px;letter-spacing:1px}
@@ -200,16 +228,13 @@ input[type=date]:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237
   <div class="nebula" style="width:200px;height:200px;top:40%;left:60%;background:radial-gradient(circle,rgba(6,182,212,.15),transparent 70%);animation-delay:2s"></div>
 </div>
 
-<!-- LOADING -->
 <div id="loadingScreen">
-  <div class="zwheel" id="zwheelEl">
-    <div class="zw-c1"></div>
-    <div class="zw-c2"></div>
-    <div class="zw-c3"></div>
-    <div class="zw-glow"></div>
-    <div class="zw-core"><span class="zw-sym" id="zwSym">🔮</span></div>
+  <div class="zodiac-ring" id="zodiacRing">
+    <div class="zr-ring-circle"></div>
+    <div class="zr-ring-circle2"></div>
+    <div class="zr-center" id="zrCenter">🌌</div>
   </div>
-  <div class="ai-brain" id="aiBrain">✨</div>
+  <div class="ai-brain" id="aiBrain">🔮</div>
   <div class="ls-title" id="lsTitle">Читаем звёзды...</div>
   <div class="ai-thoughts">
     <div class="thought-bubble" id="t1">Стихии...</div>
@@ -226,25 +251,39 @@ input[type=date]:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237
     <h1>Астрологическое Слияние</h1>
     <p>Западный · Восточный · Синастрия · Карма · Оракул</p>
   </div>
+
   <div class="input-grid">
     <div class="person-card p1">
-      <div class="person-label">✦ Человек I</div>
+      <div class="person-label" id="lbl1">✦ Мужчина</div>
+      <div class="gender-row">
+        <button class="g-btn active-m" id="g1m" onclick="setGender(1,'m')">♂ Мужчина</button>
+        <button class="g-btn" id="g1f" onclick="setGender(1,'f')">♀ Женщина</button>
+      </div>
       <input type="date" id="d1" oninput="onDateChange()">
       <div class="sign-mini" id="signs1"></div>
     </div>
     <div class="person-card p2">
-      <div class="person-label">✦ Человек II</div>
+      <div class="person-label" id="lbl2">✦ Женщина</div>
+      <div class="gender-row">
+        <button class="g-btn" id="g2m" onclick="setGender(2,'m')">♂ Мужчина</button>
+        <button class="g-btn active-f" id="g2f" onclick="setGender(2,'f')">♀ Женщина</button>
+      </div>
       <input type="date" id="d2" oninput="onDateChange()">
       <div class="sign-mini" id="signs2"></div>
     </div>
   </div>
-  <div class="error" id="err"></div>
+
+  <div class="error" id="err" style="display:none"></div>
+
   <button class="btn-main" id="btnMain" onclick="analyze()">
-    <span class="btn-shimmer"></span><span class="btn-pulse-ring"></span>
+    <span class="btn-shimmer"></span>
+    <span class="btn-pulse-ring"></span>
     🔮 Рассчитать Слияние
   </button>
   <button class="btn-oracle" id="btnOracle" onclick="showOracle()">
-    <span class="oracle-shimmer"></span><span class="oracle-border-glow"></span><span class="oracle-pulse-ring"></span>
+    <span class="oracle-shimmer"></span>
+    <span class="oracle-border-glow"></span>
+    <span class="oracle-pulse-ring"></span>
     <span class="oracle-rune" style="left:5%;top:15%;--rd:2.5s;--rdelay:0s">✦</span>
     <span class="oracle-rune" style="left:90%;top:20%;--rd:3.2s;--rdelay:.4s">✧</span>
     <span class="oracle-rune" style="left:18%;top:65%;--rd:2.8s;--rdelay:.8s">◆</span>
@@ -262,15 +301,15 @@ input[type=date]:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237
       <div class="union-myth" id="union_myth"></div>
     </div>
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('overview',this)">Обзор</button>
-      <button class="tab-btn" onclick="switchTab('persons',this)">Портреты</button>
-      <button class="tab-btn" onclick="switchTab('compat',this)">Совмест.</button>
-      <button class="tab-btn" onclick="switchTab('karma',this)">Карма</button>
+      <button class="tab-btn active" style="--tw:0s" onclick="switchTab('overview',this)">Обзор</button>
+      <button class="tab-btn" style="--tw:1.3s" onclick="switchTab('persons',this)">Портреты</button>
+      <button class="tab-btn" style="--tw:2.6s" onclick="switchTab('compat',this)">Совмест.</button>
+      <button class="tab-btn" style="--tw:.65s" onclick="switchTab('karma',this)">Карма</button>
     </div>
     <div class="tab-pane active" id="tab-overview">
       <div class="section"><div class="section-head">📊 Измерения союза</div><div class="section-body" id="measures"><div style="text-align:center;color:#9ca3af;font-size:13px;padding:24px">⏳ AI анализирует...</div></div></div>
       <div class="section"><div class="section-head">⚙️ Астрологические параметры</div><div class="section-body" id="astro_params"></div></div>
-      <div class="section" id="advice_section" style="display:none"><div class="section-head">💡 Советы пары</div><div class="section-body" id="advice_body"></div></div>
+      <div class="section" id="advice_section" style="display:none"><div class="section-head">💡 Советы паре</div><div class="section-body" id="advice_body"></div></div>
     </div>
     <div class="tab-pane" id="tab-persons"><div id="persons_body"></div></div>
     <div class="tab-pane" id="tab-compat">
@@ -286,6 +325,10 @@ input[type=date]:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237
         <div class="karma-title">Кармическое послание</div>
         <div class="karma-text" id="karma_text"></div>
       </div>
+      <div class="dreams-card" id="dreams_card" style="display:none">
+        <div class="dreams-head">✨ Мечты и Фантазии Союза</div>
+        <div id="dreams_body"></div>
+      </div>
       <div class="section"><div class="section-head">🌿 Стихии года рождения</div><div class="section-body" id="year_body"></div></div>
       <div class="section"><div class="section-head">📋 Таблица параметров</div><div class="section-body" id="table_body"></div></div>
     </div>
@@ -300,12 +343,13 @@ input[type=date]:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237
     <div class="oracle-particles-wrap" id="oracleParticlesWrap"></div>
     <div class="oracle-header">
       <div class="oracle-crystal-wrap">
-        <div class="oracle-ring"></div><div class="oracle-ring2"></div>
+        <div class="oracle-ring"></div>
+        <div class="oracle-ring2"></div>
         <span class="oracle-crystal" id="oCrystal">🔮</span>
       </div>
       <div class="oracle-badge">Оракул говорит</div>
       <div class="oracle-title">Послание Звёзд</div>
-      <div class="oracle-subtitle" id="oSubtitle">Изречение I</div>
+      <div class="oracle-subtitle" id="oSubtitle">Послание 1 из 3</div>
     </div>
     <div class="oracle-divider"><span class="oracle-divider-sym">✦</span></div>
     <div class="oracle-body">
@@ -313,11 +357,17 @@ input[type=date]:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237
       <div class="oracle-mood-icons" id="oMoodIcons"></div>
       <div class="oracle-text" id="oText"></div>
     </div>
-    <div class="oracle-counter-text" id="oCounterText"></div>
-    <div class="oracle-progress" id="oProgress"></div>
+    <div class="o-steps-wrap">
+      <div class="o-step-label" id="oStepLabel">Послание 1 из 3</div>
+      <div class="o-steps">
+        <div class="o-step active" id="ostep0"></div>
+        <div class="o-step" id="ostep1"></div>
+        <div class="o-step" id="ostep2"></div>
+      </div>
+    </div>
     <div class="oracle-footer">
       <button class="oracle-btn oracle-btn-close" onclick="closeOracle()">✕ Закрыть</button>
-      <button class="oracle-btn oracle-btn-next" onclick="nextOracle()">Ещё послание ✨</button>
+      <button class="oracle-btn oracle-btn-next" id="oNextBtn" onclick="nextOracle()">Следующее ✨</button>
     </div>
   </div>
 </div>
@@ -325,31 +375,31 @@ input[type=date]:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237
 <script>
 /* ══════ ДАННЫЕ ══════ */
 var W=[
-  {name:"Козерог",sym:"♑",el:"Земля",mod:"Кардинальный",ruler:"Сатурн",gem:"гранат",motto:"Я использую",col:"#6B7280",traits:["целеустремлённость","практичность","дисциплина","терпение","амбиции"],shadow:["замкнутость","пессимизм"],desc:"Козерог — архетип Строителя. Управляемый Сатурном, воплощает принцип долга и структуры.",from:[12,22],to:[1,19]},
-  {name:"Водолей",sym:"♒",el:"Воздух",mod:"Фиксированный",ruler:"Уран",gem:"аметист",motto:"Я знаю",col:"#6366F1",traits:["независимость","оригинальность","гуманизм","визионерство"],shadow:["холодность","отстранённость"],desc:"Водолей — архетип Революционера. Видит будущее раньше других.",from:[1,20],to:[2,18]},
-  {name:"Рыбы",sym:"♓",el:"Вода",mod:"Мутабельный",ruler:"Нептун",gem:"аквамарин",motto:"Я верю",col:"#06B6D4",traits:["эмпатия","интуиция","мечтательность","духовность"],shadow:["размытость","жертвенность"],desc:"Рыбы — архетип Мистика. Несут безграничную эмпатию.",from:[2,19],to:[3,20]},
-  {name:"Овен",sym:"♈",el:"Огонь",mod:"Кардинальный",ruler:"Марс",gem:"рубин",motto:"Я есть",col:"#EF4444",traits:["смелость","энергичность","лидерство","страсть"],shadow:["агрессивность","нетерпеливость"],desc:"Овен — архетип Воина. Первый знак зодиака.",from:[3,21],to:[4,19]},
-  {name:"Телец",sym:"♉",el:"Земля",mod:"Фиксированный",ruler:"Венера",gem:"изумруд",motto:"Я имею",col:"#10B981",traits:["надёжность","упорство","чувственность","верность"],shadow:["упрямство","ревность"],desc:"Телец — архетип Хранителя. Венера наполняет любовью к красоте.",from:[4,20],to:[5,20]},
-  {name:"Близнецы",sym:"♊",el:"Воздух",mod:"Мутабельный",ruler:"Меркурий",gem:"агат",motto:"Я думаю",col:"#F59E0B",traits:["коммуникабельность","любознательность","гибкость","остроумие"],shadow:["непостоянство","поверхностность"],desc:"Близнецы — архетип Вестника. Мост между мирами.",from:[5,21],to:[6,20]},
-  {name:"Рак",sym:"♋",el:"Вода",mod:"Кардинальный",ruler:"Луна",gem:"жемчуг",motto:"Я чувствую",col:"#8B5CF6",traits:["заботливость","интуиция","преданность","чуткость"],shadow:["обидчивость","замкнутость"],desc:"Рак — архетип Матери. Луна управляет его приливами.",from:[6,21],to:[7,22]},
-  {name:"Лев",sym:"♌",el:"Огонь",mod:"Фиксированный",ruler:"Солнце",gem:"янтарь",motto:"Я творю",col:"#F97316",traits:["великодушие","харизма","лидерство","щедрость"],shadow:["высокомерие","деспотизм"],desc:"Лев — архетип Короля. Солнце управляет этим знаком.",from:[7,23],to:[8,22]},
-  {name:"Дева",sym:"♍",el:"Земля",mod:"Мутабельный",ruler:"Меркурий",gem:"сердолик",motto:"Я анализирую",col:"#84CC16",traits:["аналитичность","внимательность","трудолюбие","перфекционизм"],shadow:["критичность","тревожность"],desc:"Дева — архетип Целителя. Видит детали, которые другие пропускают.",from:[8,23],to:[9,22]},
-  {name:"Весы",sym:"♎",el:"Воздух",mod:"Кардинальный",ruler:"Венера",gem:"лазурит",motto:"Я уравновешиваю",col:"#EC4899",traits:["дипломатичность","справедливость","эстетика","элегантность"],shadow:["нерешительность","зависимость"],desc:"Весы — архетип Дипломата. Ищут гармонию как высший закон.",from:[9,23],to:[10,22]},
-  {name:"Скорпион",sym:"♏",el:"Вода",mod:"Фиксированный",ruler:"Плутон",gem:"обсидиан",motto:"Я трансформирую",col:"#DC2626",traits:["интенсивность","проницательность","страстность","трансформация"],shadow:["мстительность","манипулятивность"],desc:"Скорпион — архетип Алхимика. Плутон ведёт через смерть и возрождение.",from:[10,23],to:[11,21]},
-  {name:"Стрелец",sym:"♐",el:"Огонь",mod:"Мутабельный",ruler:"Юпитер",gem:"топаз",motto:"Я вижу",col:"#7C3AED",traits:["оптимизм","свободолюбие","философия","авантюризм"],shadow:["безответственность","бестактность"],desc:"Стрелец — архетип Философа. Юпитер расширяет горизонты.",from:[11,22],to:[12,21]}
+  {name:"Козерог",sym:"♑",el:"Земля",mod:"Кардинальный",ruler:"Сатурн",gem:"гранат",motto:"Я использую",col:"#6B7280",traits:["целеустремлённость","практичность","дисциплина","терпение","амбиции"],shadow:["замкнутость","пессимизм","жёсткость"],desc:"Козерог — архетип Строителя. Управляемый Сатурном, воплощает принцип долга и структуры. Великое строится по камню, а не за ночь.",from:[12,22],to:[1,19]},
+  {name:"Водолей",sym:"♒",el:"Воздух",mod:"Фиксированный",ruler:"Уран",gem:"аметист",motto:"Я знаю",col:"#6366F1",traits:["независимость","оригинальность","гуманизм","интеллект","визионерство"],shadow:["холодность","отстранённость"],desc:"Водолей — архетип Революционера. Уран наделяет способностью видеть будущее раньше других.",from:[1,20],to:[2,18]},
+  {name:"Рыбы",sym:"♓",el:"Вода",mod:"Мутабельный",ruler:"Нептун",gem:"аквамарин",motto:"Я верю",col:"#06B6D4",traits:["эмпатия","интуиция","мечтательность","сострадание","духовность"],shadow:["размытость","жертвенность"],desc:"Рыбы — архетип Мистика. Несут безграничную эмпатию и творческую глубину.",from:[2,19],to:[3,20]},
+  {name:"Овен",sym:"♈",el:"Огонь",mod:"Кардинальный",ruler:"Марс",gem:"рубин",motto:"Я есть",col:"#EF4444",traits:["смелость","энергичность","лидерство","импульсивность","страсть"],shadow:["агрессивность","нетерпеливость"],desc:"Овен — архетип Воина. Первый знак зодиака несёт энергию чистого начала.",from:[3,21],to:[4,19]},
+  {name:"Телец",sym:"♉",el:"Земля",mod:"Фиксированный",ruler:"Венера",gem:"изумруд",motto:"Я имею",col:"#10B981",traits:["надёжность","упорство","чувственность","практичность","верность"],shadow:["упрямство","ревность"],desc:"Телец — архетип Хранителя. Венера наполняет любовью к красоте и плодородию.",from:[4,20],to:[5,20]},
+  {name:"Близнецы",sym:"♊",el:"Воздух",mod:"Мутабельный",ruler:"Меркурий",gem:"агат",motto:"Я думаю",col:"#F59E0B",traits:["коммуникабельность","любознательность","адаптивность","остроумие","гибкость"],shadow:["непостоянство","поверхностность"],desc:"Близнецы — архетип Вестника. Мост между мирами, мастера общения.",from:[5,21],to:[6,20]},
+  {name:"Рак",sym:"♋",el:"Вода",mod:"Кардинальный",ruler:"Луна",gem:"жемчуг",motto:"Я чувствую",col:"#8B5CF6",traits:["заботливость","интуиция","преданность","эмоциональность","чуткость"],shadow:["обидчивость","замкнутость"],desc:"Рак — архетип Матери. Луна управляет его приливами. Хранит память рода.",from:[6,21],to:[7,22]},
+  {name:"Лев",sym:"♌",el:"Огонь",mod:"Фиксированный",ruler:"Солнце",gem:"янтарь",motto:"Я творю",col:"#F97316",traits:["великодушие","харизма","лидерство","творчество","щедрость"],shadow:["высокомерие","деспотизм"],desc:"Лев — архетип Короля. Солнце управляет этим знаком.",from:[7,23],to:[8,22]},
+  {name:"Дева",sym:"♍",el:"Земля",mod:"Мутабельный",ruler:"Меркурий",gem:"сердолик",motto:"Я анализирую",col:"#84CC16",traits:["аналитичность","внимательность","трудолюбие","практичность","перфекционизм"],shadow:["критичность","тревожность"],desc:"Дева — архетип Целителя. Видит детали, которые другие пропускают.",from:[8,23],to:[9,22]},
+  {name:"Весы",sym:"♎",el:"Воздух",mod:"Кардинальный",ruler:"Венера",gem:"лазурит",motto:"Я уравновешиваю",col:"#EC4899",traits:["дипломатичность","справедливость","гармония","эстетика","элегантность"],shadow:["нерешительность","зависимость"],desc:"Весы — архетип Дипломата. Ищут гармонию как высший закон.",from:[9,23],to:[10,22]},
+  {name:"Скорпион",sym:"♏",el:"Вода",mod:"Фиксированный",ruler:"Плутон",gem:"обсидиан",motto:"Я трансформирую",col:"#DC2626",traits:["интенсивность","проницательность","страстность","решительность","трансформация"],shadow:["мстительность","манипулятивность"],desc:"Скорпион — архетип Алхимика. Плутон ведёт через смерть и возрождение.",from:[10,23],to:[11,21]},
+  {name:"Стрелец",sym:"♐",el:"Огонь",mod:"Мутабельный",ruler:"Юпитер",gem:"топаз",motto:"Я вижу",col:"#7C3AED",traits:["оптимизм","свободолюбие","философия","искренность","авантюризм"],shadow:["безответственность","бестактность"],desc:"Стрелец — архетип Философа. Юпитер расширяет горизонты до бесконечности.",from:[11,22],to:[12,21]}
 ];
 var C=[
-  {name:"Крыса",emoji:"🐭",baseEl:"Вода",yy:"Ян",triad:1,traits:["умный","адаптивный","предприимчивый"],shadow:["хитрость","тревожность"],desc:"Крыса — победитель гонки богов. Острый ум позволяет добиться успеха."},
+  {name:"Крыса",emoji:"🐭",baseEl:"Вода",yy:"Ян",triad:1,traits:["умный","адаптивный","предприимчивый"],shadow:["хитрость","тревожность"],desc:"Крыса — победитель гонки богов. Острый ум позволяет добиться успеха там, где сила не поможет."},
   {name:"Бык",emoji:"🐂",baseEl:"Земля",yy:"Инь",triad:2,traits:["надёжный","упорный","методичный"],shadow:["упрямство","медлительность"],desc:"Бык несёт силу земли. Его медленное движение — накопленная мощь."},
-  {name:"Тигр",emoji:"🐯",baseEl:"Дерево",yy:"Ян",triad:3,traits:["смелый","харизматичный","благородный"],shadow:["импульсивность","бунтарство"],desc:"Тигр — царь джунглей восточного зодиака."},
+  {name:"Тигр",emoji:"🐯",baseEl:"Дерево",yy:"Ян",triad:3,traits:["смелый","харизматичный","благородный"],shadow:["импульсивность","бунтарство"],desc:"Тигр — царь джунглей восточного зодиака. Огонь духа не знает компромиссов."},
   {name:"Кролик",emoji:"🐰",baseEl:"Дерево",yy:"Инь",triad:4,traits:["дипломатичный","интуитивный","миролюбивый"],shadow:["робость","замкнутость"],desc:"Кролик — символ удачи. За мягкостью скрыта сталь."},
-  {name:"Дракон",emoji:"🐲",baseEl:"Земля",yy:"Ян",triad:1,traits:["харизматичный","великодушный","дерзкий"],shadow:["эгоцентризм","высокомерие"],desc:"Дракон — единственное мифическое существо зодиака."},
+  {name:"Дракон",emoji:"🐲",baseEl:"Земля",yy:"Ян",triad:1,traits:["харизматичный","великодушный","дерзкий"],shadow:["эгоцентризм","высокомерие"],desc:"Дракон — единственное мифическое существо зодиака. Воплощение небесной силы."},
   {name:"Змея",emoji:"🐍",baseEl:"Огонь",yy:"Инь",triad:2,traits:["мудрый","загадочный","проницательный"],shadow:["ревность","скрытность"],desc:"Змея несёт мудрость веков. Думает прежде чем действует."},
   {name:"Лошадь",emoji:"🐴",baseEl:"Огонь",yy:"Ян",triad:3,traits:["свободолюбивый","оптимистичный","искренний"],shadow:["непостоянство","эгоизм"],desc:"Лошадь — воплощение свободы. Живёт настоящим моментом."},
   {name:"Коза",emoji:"🐑",baseEl:"Земля",yy:"Инь",triad:4,traits:["творческий","мягкосердечный","эстет"],shadow:["нерешительность","зависимость"],desc:"Коза — знак тихого творчества. Интуиция точнее расчёта."},
-  {name:"Обезьяна",emoji:"🐒",baseEl:"Металл",yy:"Ян",triad:1,traits:["изобретательный","гибкий","любопытный"],shadow:["манипулятивность","ненадёжность"],desc:"Обезьяна — гений среди знаков."},
-  {name:"Петух",emoji:"🐓",baseEl:"Металл",yy:"Инь",triad:2,traits:["наблюдательный","честный","пунктуальный"],shadow:["педантизм","критичность"],desc:"Петух встречает каждый рассвет. Хранитель порядка."},
-  {name:"Собака",emoji:"🐕",baseEl:"Земля",yy:"Ян",triad:3,traits:["верный","справедливый","заботливый"],shadow:["тревожность","упрямство"],desc:"Собака — эталон преданности."},
+  {name:"Обезьяна",emoji:"🐒",baseEl:"Металл",yy:"Ян",triad:1,traits:["изобретательный","гибкий","любопытный"],shadow:["манипулятивность","ненадёжность"],desc:"Обезьяна — гений среди знаков. Её ум находит решение любой задачи."},
+  {name:"Петух",emoji:"🐓",baseEl:"Металл",yy:"Инь",triad:2,traits:["наблюдательный","честный","пунктуальный"],shadow:["педантизм","критичность"],desc:"Петух встречает каждый рассвет. Хранитель порядка и честности."},
+  {name:"Собака",emoji:"🐕",baseEl:"Земля",yy:"Ян",triad:3,traits:["верный","справедливый","заботливый"],shadow:["тревожность","упрямство"],desc:"Собака — эталон преданности. Выбирает однажды и служит всей душой."},
   {name:"Свинья",emoji:"🐷",baseEl:"Вода",yy:"Инь",triad:4,traits:["добродушный","щедрый","искренний"],shadow:["наивность","доверчивость"],desc:"Свинья завершает цикл зодиака. Чистое сердце притягивает удачу."}
 ];
 var YE={0:"Металл",1:"Металл",2:"Вода",3:"Вода",4:"Дерево",5:"Дерево",6:"Огонь",7:"Огонь",8:"Земля",9:"Земля"};
@@ -366,60 +416,55 @@ function getCHC(n1,n2){
   return{score:62,label:"Нейтральная пара",desc:"Всё зависит от желания обоих понять друг друга."};
 }
 var SD={"Овен":0,"Телец":30,"Близнецы":60,"Рак":90,"Лев":120,"Дева":150,"Весы":180,"Скорпион":210,"Стрелец":240,"Козерог":270,"Водолей":300,"Рыбы":330};
-function getAsp(n1,n2){
-  var d=Math.abs((SD[n1]||0)-(SD[n2]||0)),a=Math.min(d,360-d);
-  if(a<10)return{name:"Соединение ☌",score:78,desc:"Слияние энергий — мощная связь, требует дистанции для роста."};
-  if(Math.abs(a-60)<8)return{name:"Секстиль ⚹",score:85,desc:"Гармоничный аспект: лёгкое общение."};
-  if(Math.abs(a-90)<8)return{name:"Квадратура □",score:48,desc:"Напряжённый аспект: вызовы и рост через преодоление."};
-  if(Math.abs(a-120)<8)return{name:"Трин △",score:92,desc:"Наилучший аспект: природная гармония."};
-  if(Math.abs(a-180)<8)return{name:"Оппозиция ☍",score:55,desc:"Притяжение противоположностей."};
-  return{name:"Нейтральный",score:65,desc:"Нейтральное взаимодействие."};
+function getAsp(n1,n2){var d=Math.abs((SD[n1]||0)-(SD[n2]||0)),a=Math.min(d,360-d);if(a<10)return{name:"Соединение ☌",score:78,desc:"Слияние энергий — мощная связь."};if(Math.abs(a-60)<8)return{name:"Секстиль ⚹",score:85,desc:"Гармоничный аспект: лёгкое общение."};if(Math.abs(a-90)<8)return{name:"Квадратура □",score:48,desc:"Напряжённый аспект: рост через преодоление."};if(Math.abs(a-120)<8)return{name:"Трин △",score:92,desc:"Наилучший аспект: природная гармония."};if(Math.abs(a-180)<8)return{name:"Оппозиция ☍",score:55,desc:"Притяжение противоположностей."};return{name:"Нейтральный",score:65,desc:"Нейтральное взаимодействие."};}
+
+/* ══════ GENDER ══════ */
+var gGender={1:"m",2:"f"};
+function setGender(n,g){
+  gGender[n]=g;
+  var lbl=document.getElementById("lbl"+n);
+  if(lbl)lbl.textContent="✦ "+(g==="m"?"Мужчина":"Женщина");
+  var bm=document.getElementById("g"+n+"m"),bf=document.getElementById("g"+n+"f");
+  if(bm)bm.className="g-btn"+(g==="m"?" active-m":"");
+  if(bf)bf.className="g-btn"+(g==="f"?" active-f":"");
 }
 
 /* ══════ HELPERS ══════ */
-function getW(m,d){for(var i=0;i<W.length;i++){var s=W[i],fm=s.from[0],fd=s.from[1],tm=s.to[0],td=s.to[1],n=m*100+d,f=fm*100+fd,t=tm*100+td;if(f<=t){if(n>=f&&n<=t)return s;}else{if(n>=f||n<=t)return s;}}return W[0];}
+function getW(m,d){for(var i=0;i<W.length;i++){var s=W[i],n=m*100+d,f=s.from[0]*100+s.from[1],t=s.to[0]*100+s.to[1];if(f<=t){if(n>=f&&n<=t)return s;}else{if(n>=f||n<=t)return s;}}return W[0];}
 function getC(y,m,d){var yr=y;if(m===1||(m===2&&d<5))yr--;return C[((yr-1900)%12+12)%12];}
 function getYE(y){return YE[((y%10)+10)%10];}
 function parseDate(s){var p=s.split("-").map(Number);return{y:p[0],m:p[1],d:p[2]};}
 function esc(s){return String(s||"").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function scoreColor(s){return s>=80?"#7C3AED":s>=60?"#F59E0B":"#EF4444";}
 function switchTab(id,btn){
-  document.querySelectorAll(".tab-pane").forEach(function(p){p.classList.remove("active");});
-  document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.remove("active");});
+  var panes=document.querySelectorAll(".tab-pane");for(var i=0;i<panes.length;i++)panes[i].classList.remove("active");
+  var btns=document.querySelectorAll(".tab-btn");for(var i=0;i<btns.length;i++)btns[i].classList.remove("active");
   document.getElementById("tab-"+id).classList.add("active");btn.classList.add("active");
 }
 
-/* ══════ COSMOS STARS ══════ */
+/* ══════ STARS ══════ */
 (function(){
   var bg=document.getElementById("cosmos");
-  for(var i=0;i<80;i++){
-    var s=document.createElement("div");s.className="star-dot";
-    var sz=Math.random()*2.5+.4;
-    s.style.cssText="width:"+sz+"px;height:"+sz+"px;left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;--d:"+(2+Math.random()*5)+"s;--delay:"+(Math.random()*5)+"s;--op:"+(0.3+Math.random()*0.7);
-    bg.appendChild(s);
-  }
+  for(var i=0;i<80;i++){var s=document.createElement("div");s.className="star-dot";var sz=Math.random()*2.5+.4;s.style.cssText="width:"+sz+"px;height:"+sz+"px;left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;--d:"+(2+Math.random()*5)+"s;--delay:"+(Math.random()*5)+"s;--op:"+(0.3+Math.random()*0.7);bg.appendChild(s);}
 })();
 
-/* ══════ ZODIAC WHEEL ══════ */
+/* ══════ ZODIAC RING ══════ */
+var zodiacSignEls=[];
 (function(){
-  var wrap=document.getElementById("zwheelEl");
+  var ring=document.getElementById("zodiacRing");
   var signs=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
-  var R=83;
   for(var i=0;i<12;i++){
-    var angle=i/12*2*Math.PI-Math.PI/2;
-    var x=100+R*Math.cos(angle)-13;
-    var y=100+R*Math.sin(angle)-13;
-    var el=document.createElement("div");
-    el.className="zs";el.id="zs"+i;el.textContent=signs[i];
-    el.style.cssText="left:"+x+"px;top:"+y+"px;position:absolute";
-    wrap.appendChild(el);
+    var el=document.createElement("div");el.className="zr-sign";
+    var ang=i*Math.PI/6-Math.PI/2;
+    el.textContent=signs[i];
+    el.style.cssText="left:"+(100+85*Math.cos(ang)-14)+"px;top:"+(100+85*Math.sin(ang)-14)+"px;position:absolute";
+    ring.appendChild(el);zodiacSignEls.push(el);
   }
 })();
 
-/* ══════ SVG RING ══════ */
+/* ══════ RING SVG ══════ */
 function drawRing(score){
-  var el=document.getElementById("ring");
-  var r=42,cx=50,cy=50,circ=2*Math.PI*r,col=scoreColor(score);
+  var el=document.getElementById("ring"),r=42,cx=50,cy=50,circ=2*Math.PI*r,col=scoreColor(score);
   el.innerHTML='<defs><filter id="rglow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
     +'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#f3f4f6" stroke-width="7"/>'
     +'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-dasharray="'+(circ*score/100)+' '+circ+'" stroke-linecap="round" transform="rotate(-90 '+cx+' '+cy+')" filter="url(#rglow)"/>'
@@ -429,62 +474,77 @@ function drawRing(score){
 /* ══════ PARTICLES ══════ */
 function spawnParticles(x,y,count){
   count=count||14;
-  var syms=["✦","✧","⭐","🌟","✨","💫","⚡","🔮","☽","★","◆","◇","⊕","∞"];
+  var syms=["✦","✧","⭐","🌟","✨","💫","⚡","🔮","☽","★","◆","◇"];
   for(var i=0;i<count;i++){
     var p=document.createElement("div");p.className="particle";
     p.textContent=syms[Math.floor(Math.random()*syms.length)];
     var tx=(Math.random()-0.5)*220,ty=-(60+Math.random()*160),rot=(Math.random()-0.5)*400,dur=0.8+Math.random()*1.5;
     p.style.cssText="left:"+x+"px;top:"+y+"px;font-size:"+(10+Math.random()*16)+"px;--tx:"+tx+"px;--ty:"+ty+"px;--rot:"+rot+"deg;--dur:"+dur+"s";
     document.body.appendChild(p);
-    (function(el,d){setTimeout(function(){el.remove();},(d+0.1)*1000);})(p,dur);
+    (function(el,d){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},(d+.1)*1000);})(p,dur);
   }
 }
 
-/* ══════ ORACLE ══════ */
-var oTexts=[],oIdx=0,oShown=0;
-var ORACLE_MAX=2;
+/* ══════ ORACLE TEXTS (20 + Андрей) ══════ */
+function buildOraclePool(w1,c1,w2,c2,overall){
+  var g1=gGender[1],g2=gGender[2];
+  var Him=g1==="m"?"Мужчина":"Женщина",Her=g2==="f"?"Женщина":"Мужчина";
+  var n1=w1.name,n2=w2.name,a1=c1.name,a2=c2.name,s1=w1.sym,s2=w2.sym,e1=c1.emoji,e2=c2.emoji;
+  return[
+    {type:"🌟 Мудрость",col:"#a855f7",bg:"rgba(168,85,247,.12)",crystal:"🔮",mood:"✦ ✦ ✦ ✦ ✦",text:"Небо смотрело на миллиарды пар до вас. Оно видело, как "+Him+" "+s1+" "+n1+" и "+Her+" "+s2+" "+n2+" встречались в разных веках.\n\n"+overall+"% — это не потолок. Это пол.\n\nВсё остальное строите вы сами. Каждым утром. Каждым выбором.\n\nЗвёзды склоняют. Только люди решают."},
+    {type:"😄 С юмором",col:"#F59E0B",bg:"rgba(245,158,11,.12)",crystal:"🎲",mood:"★ ☆ ★ ☆ ★",text:Him+" "+e1+" "+a1+" решил(а) сверить гороскопы. "+Her+" "+e2+" "+a2+" согласил(а)сь. Хоть что-то решают вместе!\n\nГде-то Сатурн закатил глаза: «Опять эти двое».\n\nСекрет прост: мужчина с Марса, женщина с Венеры — но живут-то на Земле. Придётся договариваться.\n\nP.S. "+overall+"% — отличный результат. Выше только у тех, кто не проверяет 😉"},
+    {type:"🌙 Мистика",col:"#8B5CF6",bg:"rgba(139,92,246,.12)",crystal:"🌙",mood:"🌟 ⭐ 🌟 ⭐ 🌟",text:"В ночь, когда родился "+Him.toLowerCase()+" "+e1+" "+a1+", Луна делала особую пометку.\n\nПотом появился(лась) "+Her.toLowerCase()+" "+e2+" "+a2+". Ещё одна пометка.\n\nИз восьми миллиардов людей именно вы оказались рядом.\n\nСовпадений не бывает. Бывают встречи, к которым ты был готов."},
+    {type:"🔥 Прямо в лоб",col:"#EF4444",bg:"rgba(239,68,68,.12)",crystal:"⚡",mood:"! !! ! !! !",text:s1+" "+n1+" + "+s2+" "+n2+" = "+overall+"%.\n\nТри вопроса важнее цифр:\n— Смеётесь ли вы вместе?\n— Молчите ли вы комфортно?\n— Скучаете ли, когда расстаётесь?\n\nТри «да» — забудь про проценты.\nТри «нет» — никакой трин не поможет."},
+    {type:"🌸 Поэтично",col:"#EC4899",bg:"rgba(236,72,153,.12)",crystal:"🌸",mood:"✿ ✿ ✿ ✿ ✿",text:Him+" "+s1+" и "+Her+" "+s2+" — две ноты в одной симфонии.\n\nМужская энергия "+n1+" — "+w1.el+" — "+(w1.el==="Огонь"?"сила и порыв":w1.el==="Земля"?"надёжность и опора":w1.el==="Воздух"?"свобода и идеи":"глубина и интуиция")+".\nЖенская энергия "+n2+" — "+w2.el+" — "+(w2.el==="Огонь"?"яркость и страсть":w2.el==="Земля"?"тепло и стабильность":w2.el==="Воздух"?"лёгкость и вдохновение":"нежность и мудрость")+".\n\nКогда они встречаются — рождается музыка."},
+    {type:"🧘 Философия",col:"#06B6D4",bg:"rgba(6,182,212,.12)",crystal:"☯️",mood:"∞ ∞ ∞ ∞ ∞",text:"Инь и Ян — не противоположности, а взаимодополнение.\n\n"+e1+" "+a1+" ("+c1.yy+") встречает "+e2+" "+a2+" ("+c2.yy+").\n\n"+Him+" несёт «"+w1.motto+"». "+Her+" несёт «"+w2.motto+"».\n\nСамый глубокий союз — не тот, где двое одинаковые. А тот, где двое разные, но мудры, чтобы это ценить."},
+    {type:"💑 О мужчине и женщине",col:"#EC4899",bg:"rgba(236,72,153,.12)",crystal:"💕",mood:"♥ ♥ ♥ ♥ ♥",text:"Есть вечная история: мужчина ищет покой, женщина ищет понимание.\n\n"+Him+" "+s1+" "+n1+" и "+Her+" "+s2+" "+n2+" — между ними "+overall+"% по звёздам. И бесконечность по жизни.\n\nЗвёзды лишь указывают направление. Идёте вы сами."},
+    {type:"🔑 Мужская роль",col:"#3b82f6",bg:"rgba(59,130,246,.12)",crystal:"⚔️",mood:"♂ ♂ ♂ ♂ ♂",text:"Мужчина "+s1+" "+n1+" несёт "+w1.el+" и управляется "+w1.ruler+".\n\nЕго природа: "+w1.traits[0]+", "+w1.traits[1]+", "+w1.traits[2]+".\n\nВ отношениях он будет тем, кто "+(w1.el==="Огонь"?"зажигает и ведёт":w1.el==="Земля"?"строит и защищает":w1.el==="Воздух"?"вдохновляет и общается":"чувствует и хранит")+".\n\nЕго зона роста — научиться отпускать "+w1.shadow[0]+"."},
+    {type:"🌺 Женская роль",col:"#ec4899",bg:"rgba(236,72,153,.12)",crystal:"🌸",mood:"♀ ♀ ♀ ♀ ♀",text:"Женщина "+s2+" "+n2+" несёт "+w2.el+" и управляется "+w2.ruler+".\n\nЕё природа: "+w2.traits[0]+", "+w2.traits[1]+", "+w2.traits[2]+".\n\nВ отношениях она будет той, кто "+(w2.el==="Огонь"?"наполняет страстью и смыслом":w2.el==="Земля"?"создаёт тепло и уют":w2.el==="Воздух"?"приносит лёгкость и идеи":"дарит глубину и интуицию")+".\n\nЕё зона роста — принять и отпустить "+w2.shadow[0]+"."},
+    {type:"🐉 Восток",col:"#DC2626",bg:"rgba(220,38,38,.12)",crystal:"🐉",mood:"龍 龍 龍 龍 龍",text:e1+" "+a1+" и "+e2+" "+a2+".\n\nТриады: "+c1.triad+" и "+c2.triad+". "+(c1.triad===c2.triad?"Одна триада — природное родство!":"Разные — есть чему учиться друг у друга.")+"\n\nПосади дерево. Лучший момент — двадцать лет назад. Второй лучший — сейчас.\n\nНачните сегодня."},
+    {type:"🌊 Динамика",col:"#06B6D4",bg:"rgba(6,182,212,.12)",crystal:"🌊",mood:"〰 〰 〰 〰 〰",text:"В каждой паре есть невидимый танец.\n\n"+Him+" "+n1+" ("+w1.el+", "+w1.mod+") — "+(w1.mod==="Кардинальный"?"инициирует и начинает":w1.mod==="Фиксированный"?"держит и сохраняет":"адаптируется и течёт")+".\n"+Her+" "+n2+" ("+w2.el+", "+w2.mod+") — "+(w2.mod==="Кардинальный"?"инициирует и начинает":w2.mod==="Фиксированный"?"держит и сохраняет":"адаптируется и течёт")+".\n\nКакой танец выберете вы?"},
+    {type:"💎 Алмаз",col:"#06B6D4",bg:"rgba(6,182,212,.12)",crystal:"💎",mood:"💎 ✨ 💎 ✨ 💎",text:"Знаешь, как образуются алмазы? Под огромным давлением, в темноте, очень долго.\n\n"+Him+" "+s1+" и "+Her+" "+s2+" — оба имеют то, что нужно: стойкость, глубину, способность выдержать.\n\n"+overall+"% — это уголь на входе. Цель — алмаз."},
+    {type:"🎭 Театр",col:"#7C3AED",bg:"rgba(124,58,237,.12)",crystal:"🎭",mood:"🎭 🎪 🎭 🎪 🎭",text:"Вселенная — театр.\n\n"+Him+" "+n1+" — роль: «"+w1.motto+"».\n"+Her+" "+n2+" — роль: «"+w2.motto+"».\n\nАстрология даёт либретто. Но главные сцены вы пишете сами.\n\nКакой будет финальная сцена?"},
+    {type:"🌟 Суперсила",col:"#a855f7",bg:"rgba(168,85,247,.12)",crystal:"⭐",mood:"★ ★ ★ ★ ★",text:"У каждого знака есть суперсила.\n\n"+Him+" "+n1+": "+w1.traits[0]+" и "+w1.traits[1]+".\n"+Her+" "+n2+": "+w2.traits[0]+" и "+w2.traits[1]+".\n\nКогда суперсилы работают вместе, а не против — вы непобедимы.\n\nВместе вы сильнее, чем по отдельности?"},
+    {type:"⚗️ Алхимия",col:"#F59E0B",bg:"rgba(245,158,11,.12)",crystal:"⚗️",mood:"⚗️ 🧪 ⚗️ 🧪 ⚗️",text:"В алхимии мужское начало — Сера (огонь, активность).\nЖенское начало — Ртуть (текучесть, интуиция).\nИх соединение создаёт золото.\n\n"+Him+" "+n1+" ("+w1.el+") + "+Her+" "+n2+" ("+w2.el+") — реакция между вами интересная и неповторимая.\n\nСоздайте своё золото."},
+    {type:"🕰 Карма",col:"#8B5CF6",bg:"rgba(139,92,246,.12)",crystal:"⏳",mood:"⏳ ⌛ ⏳ ⌛ ⏳",text:"У каждой пары есть кармическая задача.\n\n"+Him+" "+n1+" учит "+Her.toLowerCase()+" "+n2+": "+w1.traits[0]+" и "+w1.traits[1]+".\n"+Her+" "+n2+" учит "+Him.toLowerCase()+" "+n1+": "+w2.traits[0]+" и "+w2.traits[1]+".\n\nНе партнёром, а зеркалом. Не судьёй, а учителем. Не тюрьмой, а крыльями."},
+    {type:"🌺 Красота разного",col:"#EC4899",bg:"rgba(236,72,153,.12)",crystal:"🌺",mood:"🌺 🌸 🌺 🌸 🌺",text:"Говорят: противоположности притягиваются. Но притяжения мало.\n\n"+Him+" "+n1+" — "+(w1.el==="Огонь"?"факел":w1.el==="Земля"?"скала":w1.el==="Воздух"?"ветер":"поток")+".\n"+Her+" "+n2+" — "+(w2.el==="Огонь"?"пламя":w2.el==="Земля"?"земля":w2.el==="Воздух"?"облако":"океан")+".\n\nЖелание есть?"},
+    {type:"🧲 Притяжение",col:"#10B981",bg:"rgba(16,185,129,.12)",crystal:"💫",mood:"↔ ↔ ↔ ↔ ↔",text:"Мужчина "+n1+" притягивается к женщине, которая даёт то, чего не хватает его "+w1.el+"у.\nЖенщина "+n2+" ищет то, что дополняет её "+w2.el+".\n\n"+Him+" → "+Her+": "+w1.traits[1]+" и "+w1.traits[2]+".\n"+Her+" → "+Him+": "+w2.traits[1]+" и "+w2.traits[2]+".\n\nЭто называется синергия."},
+    {type:"🌠 Вечная история",col:"#c4b5fd",bg:"rgba(196,181,253,.06)",crystal:"🌠",mood:"🌠 💫 🌠 💫 🌠",text:"Мужчина и женщина — самая древняя история на Земле.\n\nЗвёзды наблюдали за каждой парой. За Ромео и Джульеттой, за миллиардами безымянных пар.\n\nТеперь они наблюдают за вами.\n\n"+s1+" "+n1+" и "+s2+" "+n2+".\n\nЧто вы оставите?"},
+    {type:"🌿 От природы",col:"#10B981",bg:"rgba(16,185,129,.12)",crystal:"🌿",mood:"🌿 🌱 🌿 🌱 🌿",text:"К мудрецу пришли двое: «Совместимы ли мы по звёздам?»\n\nОн посмотрел на небо. Потом на них.\n\n«Видите вон ту звезду?»\n«Да», — сказали они хором.\n\n«Вы только что согласились. Хороший знак».\n\nУжинайте вместе. Разговаривайте. Слушайте."}
+  ];
+}
+
+/* ══════ ORACLE ENGINE ══════ */
+var oPool=[],oSelected=[],oIdx=0;
+var ORACLE_MAX=3;
 
 function buildOracleParticles(){
   var wrap=document.getElementById("oracleParticlesWrap");wrap.innerHTML="";
   var syms=["✦","✧","◆","◇","⊕","✺","❋","⁕"];
   for(var i=0;i<12;i++){
-    var p=document.createElement("div");p.className="op";
-    p.textContent=syms[i%8];
-    var tx1=(Math.random()-0.5)*30,ty1=(Math.random()-0.5)*20,tx2=(Math.random()-0.5)*40,ty2=(Math.random()-0.5)*30;
+    var p=document.createElement("div");p.className="op";p.textContent=syms[i%8];
+    var tx1=(Math.random()-.5)*30,ty1=(Math.random()-.5)*20,tx2=(Math.random()-.5)*40,ty2=(Math.random()-.5)*30;
     p.style.cssText="left:"+(Math.random()*90+5)+"%;top:"+(Math.random()*80+10)+"%;--fs:"+(8+Math.random()*8)+"px;--d:"+(3+Math.random()*4)+"s;--delay:"+(Math.random()*3)+"s;--tx1:"+tx1+"px;--ty1:"+ty1+"px;--tx2:"+tx2+"px;--ty2:"+ty2+"px;color:rgba(196,181,253,.6)";
     wrap.appendChild(p);
   }
 }
 
-function buildOracles(w1,c1,w2,c2,overall){
-  var n1=w1.name,n2=w2.name,a1=c1.name,a2=c2.name,s1=w1.sym,s2=w2.sym,e1=c1.emoji,e2=c2.emoji;
-  return [
-    {type:"🌟 Мудрость",col:"#a855f7",bg:"rgba(168,85,247,.12)",crystal:"🔮",mood:"✦ ✦ ✦ ✦ ✦",text:"Небо смотрело на миллиарды пар до вас. Оно видело, как "+s1+" "+n1+" и "+s2+" "+n2+" встречались в разных веках — и каждый раз история была своей.\n\nНикакая карта звёзд не знает главного: что именно вы несёте в сердце навстречу друг другу.\n\n"+overall+"% — это не потолок. Это пол.\n\nВсё остальное строите вы сами. Каждым утром. Каждым выбором.\n\nЗвёзды склоняют. Только человек решает."},
-    {type:"😄 С юмором",col:"#F59E0B",bg:"rgba(245,158,11,.12)",crystal:"🎲",mood:"★ ☆ ★ ☆ ★",text:"Значит, "+e1+" "+a1+" и "+e2+" "+a2+" решили сверить гороскопы. Хорошо — хоть что-то решают вместе!\n\nГде-то в созвездии Сатурн закатил глаза: «Ну, этих я уже видел».\n\nЗвёзды никогда не разводились. Потому что звёзды — это газ. У вас есть кое-что получше: выбор.\n\nЕсли вам хорошо вместе — зачем вы сюда пришли? 🤔\nИдите уже гулять, пока Меркурий не передумал!\n\nP.S. "+overall+"% — очень достойно. Выше только у тех, кто не проверяет 😉"},
-    {type:"🌙 Мистика",col:"#8B5CF6",bg:"rgba(139,92,246,.12)",crystal:"🌙",mood:"🌟 ⭐ 🌟 ⭐ 🌟",text:"В ночь, когда родился "+e1+" "+a1+", Луна делала особую пометку в невидимой книге судеб.\n\nПотом родился "+e2+" "+a2+". Ещё одна пометка.\n\nЕсть теория — никем не доказанная, но многими чувствуемая — что некоторые люди находят друг друга неслучайно.\n\nМистика не в числах. Мистика в том, что из восьми миллиардов людей именно вы оказались рядом.\n\nСовпадений не бывает. Бывают встречи, к которым ты был готов."},
-    {type:"🔥 Прямо в лоб",col:"#EF4444",bg:"rgba(239,68,68,.12)",crystal:"⚡",mood:"! !! ! !! !",text:s1+" "+n1+" + "+s2+" "+n2+" = "+overall+"%.\n\nЗнаешь, сколько браков распалось у пар с «идеальным» гороскопом? Много.\nСколько людей со «сложной» картой живут счастливо 40 лет? Ещё больше.\n\nТри вопроса важнее любых процентов:\n— Смеётесь ли вы вместе?\n— Молчите ли вы комфортно?\n— Скучаете ли, когда расстаётесь?\n\nТри «да» — забудь про цифры.\nТри «нет» — никакой трин не поможет."},
-    {type:"🌸 Поэтично",col:"#EC4899",bg:"rgba(236,72,153,.12)",crystal:"🌸",mood:"✿ ✿ ✿ ✿ ✿",text:s1+" и "+s2+" — две ноты в одной симфонии.\n\n"+n1+" несёт стихию "+w1.el+"а. "+n2+" дышит "+w2.el+"ом. Что получается, когда они встречаются? Музыка. Не идеальная — живая.\n\nВ живой музыке бывают диссонансы. Именно они делают гармонию слышимой.\n\n"+e1+" и "+e2+" вместе — как рассвет: немного хаоса цветов, прежде чем небо решит, каким ему быть сегодня.\n\nПусть оно будет красивым."},
-    {type:"🧘 Философия",col:"#06B6D4",bg:"rgba(6,182,212,.12)",crystal:"☯️",mood:"∞ ∞ ∞ ∞ ∞",text:"«Судьба даёт нити — человек ткёт ковёр».\n\n"+s1+" "+n1+" несёт «"+w1.motto+"». "+s2+" "+n2+" несёт «"+w2.motto+"».\nДва разных взгляда на мир — не проблема. Богатство.\n\nСамый глубокий союз — не тот, где двое одинаковые. А тот, где двое разные, но оба достаточно мудры, чтобы это ценить.\n\nВы становитесь лучше рядом друг с другом?"},
-    {type:"🤓 Научно",col:"#10B981",bg:"rgba(16,185,129,.12)",crystal:"🔭",mood:"⊕ ⊕ ⊕ ⊕ ⊕",text:"Западная традиция: "+n1+"("+w1.ruler+") + "+n2+"("+w2.ruler+").\nВосточная: "+a1+" Триада "+c1.triad+" + "+a2+" Триада "+c2.triad+".\n\nНи одно исследование с двойным слепым контролем не подтвердило предсказательную силу знаков зодиака.\n\nЗато десятки психологических исследований подтвердили: пары, работающие над отношениями, счастливее тех, кто ждёт «совместимости».\n\nВывод: "+overall+"% — красивое число. Инвестируйте в разговоры. 🔬"},
-    {type:"👴 От мудреца",col:"#F97316",bg:"rgba(249,115,22,.12)",crystal:"🌿",mood:"~ ~ ~ ~ ~",text:"К мудрецу пришли двое: «Совместимы ли мы по звёздам?»\n\nМудрец посмотрел на небо. Потом на них.\n\n«Видите вон ту звезду?» — спросил он.\n«Да», — сказали они хором.\n\n«Вы только что согласились. Хороший знак».\n\n"+e1+" и "+e2+" — вы уже согласились на что-то: на этот анализ, на желание узнать друг друга глубже.\n\nЭто больше, чем делают многие.\n\nУжинайте вместе. Разговаривайте. Слушайте."},
-    {type:"✨ От Андрея",col:"#c4b5fd",bg:"rgba(196,181,253,.08)",crystal:"🌌",mood:"✦ ✧ ✦ ✧ ✦",text:"Слушай, скажу честно.\n\nЯ сделал эту программу с душой. Собрал всё, что человечество накопило за тысячи лет наблюдений за небом.\n\nНо вот что я знаю точно:\n\nЕсли вам хорошо вместе — нечего смотреть на цифры. Никакой «неудобный» аспект не отменит то, что вы чувствуете.\n\n"+e1+" встретил "+e2+". Звёзды это заметили.\n\nОстальное — в ваших руках. 🌟\n\n— Андрей"},
-    {type:"🐉 Восток",col:"#DC2626",bg:"rgba(220,38,38,.12)",crystal:"🐉",mood:"龍 龍 龍 龍 龍",text:"Конфуций: «Не важно, как медленно ты идёшь, главное — не останавливаться».\n\n"+e1+" "+a1+" знает это инстинктивно.\n"+e2+" "+a2+" знает это по-своему.\n\nВ китайской астрологии нет «плохих» пар. Есть пары, которые уже нашли свой ритм, и те, которые ещё ищут.\n\nПосади дерево. Лучший момент — двадцать лет назад. Второй лучший — сейчас.\n\nНачните сегодня."},
-    {type:"🎭 Театр",col:"#7C3AED",bg:"rgba(124,58,237,.12)",crystal:"🎭",mood:"🎭 🎪 🎭 🎪 🎭",text:"Вселенная — огромный театр.\n\n"+s1+" "+n1+": роль — «"+w1.motto+"».\n"+s2+" "+n2+": роль — «"+w2.motto+"».\n\nРежиссёр сводит персонажей, которые не похожи — именно их столкновение создаёт самую интересную историю.\n\nАстрология — это программа спектакля. Но актёры могут импровизировать.\n\nКакую сцену вы хотите сыграть вместе?"},
-    {type:"💎 Алмаз",col:"#06B6D4",bg:"rgba(6,182,212,.12)",crystal:"💎",mood:"💎 ✨ 💎 ✨ 💎",text:"Знаешь, как образуются алмазы?\n\nПод огромным давлением, в темноте, очень долго.\n\nСамые крепкие союзы — тоже. Не те, где всегда легко. А те, где пережили трудное вместе и выбрали остаться.\n\n"+s1+" "+n1+" и "+s2+" "+n2+" — оба имеют ресурсы для этого.\n\n"+overall+"% — это уголь на входе. Что из него получится — зависит от вас.\n\nЦель — алмаз."},
-    {type:"🦋 Превращение",col:"#a855f7",bg:"rgba(168,85,247,.12)",crystal:"🦋",mood:"🦋 🌀 🦋 🌀 🦋",text:"Гусеница не знает, что станет бабочкой. Она просто плетёт кокон и доверяет процессу.\n\nОтношения — тоже кокон.\n\nКогда "+s1+" "+n1+" встречает "+s2+" "+n2+", начинается превращение. Оба меняются — не ломаются, именно меняются.\n\n"+e1+" и "+e2+" — вы уже в процессе.\n\nКакими бабочками хотите выйти?"},
-    {type:"🌠 Из глубины",col:"#c4b5fd",bg:"rgba(196,181,253,.06)",crystal:"🌠",mood:"🌠 💫 🌠 💫 🌠",text:"Свет звезды, который ты видишь сегодня ночью, вышел из неё тысячи лет назад.\n\nЗвезда давно изменилась. Но свет продолжает путь.\n\nАстрология — свет древних наблюдений. Тысячелетий человеческого опыта.\n\n"+s1+" "+n1+" и "+s2+" "+n2+" — вы часть этого разговора.\n\nНо самое важное: вы здесь. Сейчас. Вместе.\n\nЭто дороже любых звёзд."},
-    {type:"🎵 Ритм",col:"#10B981",bg:"rgba(16,185,129,.12)",crystal:"🎵",mood:"♪ ♫ ♪ ♫ ♪",text:"Каждый человек живёт в своём ритме.\n\n"+e1+" "+a1+" — "+(c1.yy==="Ян"?"Ян: активная энергия, движение вперёд":"Инь: тихая сила, мудрость внутри")+".\n"+e2+" "+a2+" — "+(c2.yy==="Ян"?"Ян: активная энергия, движение вперёд":"Инь: тихая сила, мудрость внутри")+".\n\n"+(c1.yy===c2.yy?"Два одинаковых ритма — вы сразу попадаете в такт. Следите, чтобы не потерять индивидуальность.":"Разные ритмы — Инь и Ян. Как вдох и выдох. Дополняете друг друга.")+"\n\nНайдите свой ритм."},
-    {type:"⚗️ Алхимия",col:"#F59E0B",bg:"rgba(245,158,11,.12)",crystal:"⚗️",mood:"⚗️ 🧪 ⚗️ 🧪 ⚗️",text:"Алхимики искали философский камень.\n\nОни не нашли его в колбах.\n\nПотому что философский камень — это два человека, которые превращают друг друга в лучшие версии себя.\n\n"+e1+" "+a1+": основа — "+w1.el+". "+e2+" "+a2+": энергия — "+w2.el+"а.\n\nРезультат зависит от условий, в которых они встречаются.\n\nСоздайте правильные условия."},
-    {type:"🌊 Поток",col:"#06B6D4",bg:"rgba(6,182,212,.12)",crystal:"🌊",mood:"〰 〰 〰 〰 〰",text:"Время течёт как вода.\n\n"+n1+" родился под небом, которое говорило одно. "+n2+" — под небом, которое говорило другое. И всё же поток привёл вас в одно место.\n\nВода не спрашивает, совместимы ли русла. Она просто находит путь.\n\n"+overall+"% — это стартовые условия. Реки меняют русла. Люди — тем более.\n\nКуда вы хотите течь?"},
-    {type:"🕰 Карма",col:"#8B5CF6",bg:"rgba(139,92,246,.12)",crystal:"⏳",mood:"⏳ ⌛ ⏳ ⌛ ⏳",text:"Карма — не наказание. Это урок, который душа выбрала пройти.\n\n"+e1+" "+a1+" несёт: "+c1.traits.join(", ")+".\n"+e2+" "+a2+" несёт: "+c2.traits.join(", ")+".\n\nКогда эти два набора уроков встречаются, возникает уникальная школа.\n\nИногда мы встречаем людей, чтобы научить их чему-то.\nИногда — чтобы научиться самим.\nИногда — просто чтобы не быть одинокими.\n\nВсе три причины — достаточные."},
-    {type:"🌺 О разном",col:"#EC4899",bg:"rgba(236,72,153,.12)",crystal:"🌺",mood:"🌺 🌸 🌺 🌸 🌺",text:"Самые красивые сады — не те, где растёт один вид цветов.\n\n"+n1+" похож на "+(w1.el==="Огонь"?"факел в темноте":w1.el==="Вода"?"тихий родник":w1.el==="Воздух"?"свежий ветер":"твёрдый камень")+".\n"+n2+" похож на "+(w2.el==="Огонь"?"факел в темноте":w2.el==="Вода"?"тихий родник":w2.el==="Воздух"?"свежий ветер":"твёрдый камень")+".\n\nОни не одинаковы. И это хорошо.\n\nРазное в людях — не повод для конфликта. Повод для любопытства.\n\n«Расскажи мне, как ты видишь мир» — самая правильная фраза в отношениях."},
-    {type:"🎯 Коротко",col:"#EF4444",bg:"rgba(239,68,68,.12)",crystal:"🎯",mood:"→ → → → →",text:"Три факта:\n\n1. "+s1+" "+n1+" + "+s2+" "+n2+" — нестандартное сочетание. Нестандартное не значит плохое.\n\n2. "+e1+" "+a1+" и "+e2+" "+a2+": "+(getCHC(a1,a2).score>80?"В одной триаде — природное родство.":"Не в одной — вызов и шанс расти.")+".\n\n3. "+overall+"% — то, с чем вы начинаете. Не то, чем заканчиваете.\n\nВсё.\n\nОстальное — работа. Приятная, если делать вместе."}
-  ];
+function buildKarmaStars(){
+  var bg=document.getElementById("karmaStarsBg");if(!bg)return;bg.innerHTML="";
+  for(var i=0;i<25;i++){var s=document.createElement("div");s.style.cssText="position:absolute;border-radius:50%;background:#fff;width:"+(1+Math.random()*2)+"px;height:"+(1+Math.random()*2)+"px;left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;opacity:"+(0.1+Math.random()*0.4)+";animation:twinkle "+(2+Math.random()*3)+"s ease-in-out infinite "+(Math.random()*3)+"s";bg.appendChild(s);}
 }
 
 function showOracle(){
-  if(!oTexts.length)return;
-  oShown=0;
+  if(!oPool.length)return;
+  // Перемешиваем пул
+  var shuffled=oPool.slice();
+  for(var i=shuffled.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=shuffled[i];shuffled[i]=shuffled[j];shuffled[j]=tmp;}
+  // 1-е и 2-е случайные, 3-е — от Андрея
+  var g1=gGender[1],g2=gGender[2];
+  var b=gBASE;
+  var andreyText="Слушай, скажу честно.\n\nЯ сделал эту программу с душой. Собрал всё, что человечество накопило за тысячи лет о мужчинах, женщинах и их прекрасном танце друг с другом.\n\n"+b.w1.sym+" "+b.w1.name+" ("+(g1==="m"?"мужчина":"женщина")+") и "+b.w2.sym+" "+b.w2.name+" ("+(g2==="f"?"женщина":"мужчина")+") — это два разных взгляда на мир, встретившихся в одной точке вселенной.\n\n"+b.overall+"% — красивое число. Но между вами уже происходит что-то, что никакой алгоритм не измерит.\n\nЕсли вам хорошо вместе — так и нечего смотреть на цифры. Звёзды видели вас. Им понравилось.\n\nОстальное — в ваших руках. 🌟\n\n— Андрей";
+  oSelected=[shuffled[0],shuffled[1],{type:"✨ От Андрея",col:"#c4b5fd",bg:"rgba(196,181,253,.08)",crystal:"🌌",mood:"✦ ✧ ✦ ✧ ✦",text:andreyText}];
+  oIdx=0;
   buildOracleParticles();
   document.getElementById("oracleModal").style.display="flex";
   document.body.style.overflow="hidden";
@@ -492,191 +552,168 @@ function showOracle(){
   var r=document.getElementById("btnOracle").getBoundingClientRect();
   spawnParticles(r.left+r.width/2,r.top,20);
 }
+
 function renderOSlide(){
-  var t=oTexts[oIdx];
+  var t=oSelected[oIdx];
   document.getElementById("oCrystal").textContent=t.crystal;
-  document.getElementById("oSubtitle").textContent="Изречение "+(oIdx+1)+" из "+Math.min(ORACLE_MAX,oTexts.length);
-  var badge=document.getElementById("oTypeBadge");
-  badge.textContent=t.type;badge.style.color=t.col;badge.style.background=t.bg;badge.style.borderColor=t.col+"50";
+  document.getElementById("oSubtitle").textContent="Послание "+(oIdx+1)+" из "+ORACLE_MAX;
+  document.getElementById("oStepLabel").textContent="Послание "+(oIdx+1)+" из "+ORACLE_MAX;
+  var badge=document.getElementById("oTypeBadge");badge.textContent=t.type;badge.style.color=t.col;badge.style.background=t.bg;badge.style.borderColor=t.col+"50";
   document.getElementById("oMoodIcons").textContent=t.mood;
   document.getElementById("oText").textContent=t.text;
-  document.getElementById("oCounterText").textContent=(oIdx+1)+" / "+oTexts.length;
-  var dots="";
-  for(var i=0;i<oTexts.length;i++)dots+='<div class="op-dot'+(i===oIdx?" active":"")+'"></div>';
-  document.getElementById("oProgress").innerHTML=dots;
-  var nb=document.querySelector(".oracle-btn-next");
-  if(nb)nb.textContent=oShown>=ORACLE_MAX-1?"✨ Начать сначала":"Ещё послание ✨";
-  var inner=document.getElementById("oracleInner");
-  inner.style.animation="none";void inner.offsetWidth;
-  inner.style.animation="modal-conjure .4s cubic-bezier(.175,.885,.32,1.275)";
+  // шкала
+  for(var i=0;i<3;i++){var el=document.getElementById("ostep"+i);if(el)el.className="o-step"+(i<oIdx?" done":i===oIdx?" active":"");}
+  // кнопка
+  var nb=document.getElementById("oNextBtn");if(nb)nb.textContent=oIdx>=ORACLE_MAX-1?"✦ Закрыть":"Следующее ✨";
+  var inner=document.getElementById("oracleInner");inner.style.animation="none";void inner.offsetWidth;inner.style.animation="modal-conjure .4s cubic-bezier(.175,.885,.32,1.275)";
   buildOracleParticles();
-  spawnParticles(window.innerWidth/2,window.innerHeight*0.3,8);
+  spawnParticles(window.innerWidth/2,window.innerHeight*.3,8);
 }
-function nextOracle(){
-  oShown++;
-  if(oShown>=ORACLE_MAX){oShown=0;oIdx=0;renderOSlide();return;}
-  oIdx=(oIdx+1)%oTexts.length;renderOSlide();
-}
+function nextOracle(){if(oIdx>=ORACLE_MAX-1){closeOracle();return;}oIdx++;renderOSlide();}
 function closeOracle(){document.getElementById("oracleModal").style.display="none";document.body.style.overflow="";}
 function closeOracleOutside(e){if(e.target===document.getElementById("oracleModal"))closeOracle();}
 
 /* ══════ DATE CHANGE ══════ */
 function onDateChange(){
-  ["1","2"].forEach(function(n){
-    var v=document.getElementById("d"+n).value;
-    var box=document.getElementById("signs"+n);
-    if(!v){box.innerHTML="";return;}
+  var ns=["1","2"];
+  for(var ni=0;ni<ns.length;ni++){
+    var n=ns[ni],v=document.getElementById("d"+n).value,box=document.getElementById("signs"+n);
+    if(!v){box.innerHTML="";continue;}
     var p=parseDate(v),w=getW(p.m,p.d),c=getC(p.y,p.m,p.d);
     box.innerHTML='<div class="sign-box"><span class="sym">'+esc(w.sym)+'</span><div class="sname">'+esc(w.name)+'</div><div class="sinfo">'+esc(w.el)+'</div></div>'
       +'<div class="sign-box"><span class="sym">'+esc(c.emoji)+'</span><div class="sname">'+esc(c.name)+'</div><div class="sinfo">'+esc(c.baseEl)+'</div></div>';
-  });
+  }
 }
 function barHTML(label,score,note,col){
-  return'<div class="bar-row"><div class="bar-top"><span class="bar-label">'+esc(label)+'</span><span class="bar-val" style="color:'+col+'">'+score+'%</span></div>'
-    +'<div class="bar-track"><div class="bar-fill" style="width:'+score+'%;background:'+col+'"></div></div>'
-    +(note?'<div class="bar-note">'+esc(note)+'</div>':"")+'</div>';
+  return'<div class="bar-row"><div class="bar-top"><span class="bar-label">'+esc(label)+'</span><span class="bar-val" style="color:'+col+'">'+score+'%</span></div><div class="bar-track"><div class="bar-fill" style="width:'+score+'%;background:'+col+'"></div></div>'+(note?'<div class="bar-note">'+esc(note)+'</div>':'')+'</div>';
 }
 
 /* ══════ API ══════ */
 var GROQ_KEY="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";
-var GROQ_MODEL="llama-3.3-70b-versatile";
 var GROQ_URL="https://api.groq.com/openai/v1/chat/completions";
+var GROQ_MODEL="llama-3.3-70b-versatile";
 var PROXIES=["https://corsproxy.io/?","https://api.allorigins.win/raw?url="];
 
-function fetchWithCors(body){
-  var headers={"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY};
-  return fetch(GROQ_URL,{method:"POST",headers:headers,body:JSON.stringify(body)})
-    .then(function(r){if(r.ok)return r;throw new Error("direct failed");})
-    .catch(function(){
-      var p=PROXIES[0];
-      return fetch(p+encodeURIComponent(GROQ_URL),{method:"POST",headers:headers,body:JSON.stringify(body)})
-        .then(function(r){if(r.ok)return r;throw new Error("proxy1 failed");})
-        .catch(function(){
-          var p2=PROXIES[1];
-          return fetch(p2+encodeURIComponent(GROQ_URL),{method:"POST",headers:headers,body:JSON.stringify(body)});
-        });
-    });
+function doFetch(url,opts,cb){
+  try{
+    fetch(url,opts).then(function(r){
+      if(r.ok){r.json().then(function(d){cb(null,d);}).catch(function(e){cb(e,null);});}
+      else{cb(new Error("status "+r.status),null);}
+    }).catch(function(e){cb(e,null);});
+  }catch(e){cb(e,null);}
 }
 
 /* ══════ LOADING ══════ */
-var PHASES=[
-  ["🔮","Открываем Акаши...","Стихии...","Аспекты...","Карма..."],
-  ["⭐","Читаем знаки...","Западный...","Восточный...","Синтез..."],
-  ["🌙","Спрашиваем звёзды...","Триады...","Аспекты...","Слияние..."],
-  ["✨","Взвешиваем судьбы...","Портреты...","Совместимость...","Карма..."],
-  ["💫","Финальный синтез...","Послания...","Советы...","Готово!"],
-  ["🌌","Записываем звёзды...","Любовь...","Страсть...","Доверие..."],
-  ["🔯","Древние знания...","Триады...","Стихии...","Рок..."],
-  ["☽","Лунные ритмы...","Синастрия...","Аспекты...","Карма..."]
-];
-var phaseTimer=null,zsignTimer=null,centerTimer=null;
-
-function startLoading(){
+var PHASES=[["🌌","Открываем Акаши...","Стихии...","Аспекты...","Карма..."],["⭐","Читаем знаки...","Западный...","Восточный...","Синтез..."],["🔮","Спрашиваем звёзды...","Триады...","Аспекты...","Слияние..."],["✨","Взвешиваем судьбы...","Портреты...","Совместимость...","Мечты..."],["🌙","Финальный синтез...","Послания...","Советы...","Готово!"],["💫","Записываем звёзды...","Любовь...","Страсть...","Доверие..."],["🔯","Древние знания...","Триады...","Стихии...","Рок..."],["☽","Лунные ритмы...","Синастрия...","Аспекты...","Карма..."]];
+var phaseTimer=null,zsignTimer=null;
+var zsignIdx=0;
+function startLoadingAnim(){
   document.getElementById("loadingScreen").className="show";
-  var pi=0,zi=0,ci=0;
-  var cSyms=["🔮","🌙","⭐","✨","🌌","💫","🔯","☽","🌠","⚡","🌟","✦"];
-  var zEls=[];for(var k=0;k<12;k++){var e=document.getElementById("zs"+k);if(e)zEls.push(e);}
-
-  centerTimer=setInterval(function(){
-    var el=document.getElementById("zwSym");
-    if(el)el.textContent=cSyms[ci++%cSyms.length];
-  },600);
+  var pi=0,bi=0;
+  var brains=["🔮","🌙","⭐","✨","🌌","💫","🔯","☽","🌠","⚡"];
+  zsignIdx=0;
   zsignTimer=setInterval(function(){
-    for(var i=0;i<zEls.length;i++){
-      if(i===zi%12){zEls[i].classList.add("lit");}else{zEls[i].classList.remove("lit");}
-    }
-    zi++;
+    for(var i=0;i<zodiacSignEls.length;i++){zodiacSignEls[i].className="zr-sign"+(i===zsignIdx%12?" lit":"");}
+    zsignIdx++;
   },180);
+  var brainTimer=setInterval(function(){var el=document.getElementById("aiBrain");if(el)el.textContent=brains[bi++%brains.length];},600);
   phaseTimer=setInterval(function(){
     if(pi>=PHASES.length)pi=0;
     var ph=PHASES[pi++];
-    var lt=document.getElementById("lsTitle"),t1=document.getElementById("t1"),t2=document.getElementById("t2"),t3=document.getElementById("t3"),lp=document.getElementById("lsPhase");
-    if(lt)lt.textContent=ph[1];
-    if(t1)t1.textContent=ph[2];if(t2)t2.textContent=ph[3];if(t3)t3.textContent=ph[4];
-    if(lp)lp.textContent="Фаза "+pi+" · Инициализация";
+    var c=document.getElementById("zrCenter");if(c)c.textContent=ph[0];
+    var t=document.getElementById("lsTitle");if(t)t.textContent=ph[1];
+    var t1=document.getElementById("t1");if(t1)t1.textContent=ph[2];
+    var t2=document.getElementById("t2");if(t2)t2.textContent=ph[3];
+    var t3=document.getElementById("t3");if(t3)t3.textContent=ph[4];
+    var lp=document.getElementById("lsPhase");if(lp)lp.textContent="Фаза "+pi+" · Инициализация";
   },1400);
+  return{brainTimer:brainTimer};
 }
-function stopLoading(){
-  clearInterval(phaseTimer);clearInterval(zsignTimer);clearInterval(centerTimer);
+function stopLoadingAnim(extra){
+  clearInterval(phaseTimer);clearInterval(zsignTimer);
+  if(extra&&extra.brainTimer)clearInterval(extra.brainTimer);
   var ls=document.getElementById("loadingScreen");
   ls.style.transition="opacity .8s ease";ls.style.opacity="0";
   setTimeout(function(){ls.className="";ls.style.opacity="";ls.style.transition="";},850);
 }
 
-/* ══════ KARMA STARS ══════ */
-function buildKarmaStars(){
-  var bg=document.getElementById("karmaStarsBg");if(!bg)return;bg.innerHTML="";
-  for(var i=0;i<25;i++){
-    var s=document.createElement("div");
-    s.style.cssText="position:absolute;border-radius:50%;background:#fff;width:"+(1+Math.random()*2)+"px;height:"+(1+Math.random()*2)+"px;left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;opacity:"+(0.1+Math.random()*0.4)+";animation:twinkle "+(2+Math.random()*3)+"s ease-in-out infinite "+(Math.random()*3)+"s";
-    bg.appendChild(s);
-  }
-}
-
 /* ══════ MAIN ══════ */
 var gBASE={};
-
 function analyze(){
   var dv1=document.getElementById("d1").value,dv2=document.getElementById("d2").value;
   var errEl=document.getElementById("err");
   if(!dv1||!dv2){errEl.textContent="Введите обе даты рождения";errEl.style.display="block";return;}
   errEl.style.display="none";
-
   var p1=parseDate(dv1),p2=parseDate(dv2);
   var w1=getW(p1.m,p1.d),w2=getW(p2.m,p2.d);
   var c1=getC(p1.y,p1.m,p1.d),c2=getC(p2.y,p2.m,p2.d);
   var ye1=getYE(p1.y),ye2=getYE(p2.y);
   var ec=getEC(w1.el,w2.el),mc=getMC(w1.mod,w2.mod),cc=getCHC(c1.name,c2.name),asp=getAsp(w1.name,w2.name);
-  var overall=Math.round(ec.score*0.3+cc.score*0.3+mc.score*0.2+asp.score*0.2);
+  var overall=Math.round(ec.score*.3+cc.score*.3+mc.score*.2+asp.score*.2);
   gBASE={p1:p1,p2:p2,w1:w1,w2:w2,c1:c1,c2:c2,ye1:ye1,ye2:ye2,ec:ec,mc:mc,cc:cc,asp:asp,overall:overall};
+  oPool=buildOraclePool(w1,c1,w2,c2,overall);
 
-  oTexts=buildOracles(w1,c1,w2,c2,overall);
-  for(var i=oTexts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=oTexts[i];oTexts[i]=oTexts[j];oTexts[j]=tmp;}
-  oIdx=0;oShown=0;
+  var r=document.getElementById("btnMain").getBoundingClientRect();
+  spawnParticles(r.left+r.width/2,r.top+r.height/2,18);
 
-  var br=document.getElementById("btnMain").getBoundingClientRect();
-  spawnParticles(br.left+br.width/2,br.top+br.height/2,18);
+  var btn=document.getElementById("btnMain");btn.disabled=true;
+  var ints=startLoadingAnim();
+  renderStaticAll(gBASE);
 
-  var btn=document.getElementById("btnMain");
-  btn.disabled=true;
-  startLoading();
-  renderStatic(gBASE);
+  var g1label=gGender[1]==="m"?"Мужчина":"Женщина",g2label=gGender[2]==="f"?"Женщина":"Мужчина";
+  var prompt="Ты мастер астрологии. Анализ пары:\n"
+    +g1label+": "+p1.d+"."+p1.m+"."+p1.y+" | "+w1.name+"("+w1.el+","+w1.mod+") | "+c1.name+"("+c1.baseEl+","+c1.yy+") | год:"+ye1+"\n"
+    +g2label+": "+p2.d+"."+p2.m+"."+p2.y+" | "+w2.name+"("+w2.el+","+w2.mod+") | "+c2.name+"("+c2.baseEl+","+c2.yy+") | год:"+ye2+"\n"
+    +"Параметры: "+ec.label+"("+ec.score+"%), "+cc.label+"("+cc.score+"%), "+asp.name+"("+asp.score+"%)\n"
+    +"Ответь СТРОГО JSON без markdown:\n"
+    +'{"union_title":"название 5-7 слов","union_myth":"метафора 2 предл","p1_soul":"портрет '+g1label+' 3 предл","p2_soul":"портрет '+g2label+' 3 предл","p1_year_influence":"год '+ye1+' 2 предл","p2_year_influence":"год '+ye2+' 2 предл","p1_gender_role":"роль '+g1label+' в союзе 2 предл","p2_gender_role":"роль '+g2label+' в союзе 2 предл","synergies":[{"title":"","desc":""},{"title":"","desc":""},{"title":"","desc":""},{"title":"","desc":""}],"tensions":[{"title":"","desc":""},{"title":"","desc":""},{"title":"","desc":""}],"love_score":75,"trust_score":80,"growth_score":70,"passion_score":85,"love_note":"2 предл","trust_note":"2 предл","growth_note":"2 предл","karma_message":"3-4 предл","dreams":{"jewels":"украшения для неё","car":"автомобили пары","home":"идеальный дом пары","travel":"2-3 места для путешествий","restaurant":"тип ресторана и кухни","hobby":"2-3 общих хобби"},"practical_advice":"совет1; совет2; совет3","power_word":"слово"}';
 
-  callAI(gBASE).then(function(ai){
-    renderAI(ai,gBASE);
-  }).catch(function(e){
-    document.getElementById("union_title").textContent="Базовый анализ завершён";
-    document.getElementById("power_word").textContent="✨ Союз";
-    console.error("AI:",e);
-  }).finally(function(){
-    stopLoading();
+  var body={model:GROQ_MODEL,temperature:0.8,max_tokens:2400,messages:[{role:"system",content:"Отвечай ТОЛЬКО валидным JSON без markdown."},{role:"user",content:prompt}]};
+  var headers={"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY};
+  var opts={method:"POST",headers:headers,body:JSON.stringify(body)};
+
+  function finish(ai){
+    stopLoadingAnim(ints);
     btn.disabled=false;
     btn.innerHTML='<span class="btn-shimmer"></span><span class="btn-pulse-ring"></span>🔮 Рассчитать заново';
     document.getElementById("result").className="result show";
     document.getElementById("btnOracle").style.display="block";
     drawRing(overall);
     buildKarmaStars();
-    document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+    if(ai){try{renderAI(ai,gBASE);}catch(e){}}
+    else{document.getElementById("union_title").textContent="Базовый анализ завершён";document.getElementById("power_word").textContent="✨ Союз";}
+    try{document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}
     spawnParticles(window.innerWidth/2,window.innerHeight/2,25);
+  }
+
+  // Прямой запрос
+  doFetch(GROQ_URL,opts,function(err,data){
+    if(!err&&data&&data.choices&&data.choices[0]){
+      try{var txt=data.choices[0].message.content||"";finish(JSON.parse(txt.replace(/```json|```/g,"").trim()));}
+      catch(e){finish(null);}
+      return;
+    }
+    // Прокси 1
+    doFetch(PROXIES[0]+encodeURIComponent(GROQ_URL),opts,function(err2,data2){
+      if(!err2&&data2&&data2.choices&&data2.choices[0]){
+        try{var txt=data2.choices[0].message.content||"";finish(JSON.parse(txt.replace(/```json|```/g,"").trim()));}
+        catch(e){finish(null);}
+        return;
+      }
+      // Прокси 2
+      doFetch(PROXIES[1]+encodeURIComponent(GROQ_URL),opts,function(err3,data3){
+        if(!err3&&data3&&data3.choices&&data3.choices[0]){
+          try{var txt=data3.choices[0].message.content||"";finish(JSON.parse(txt.replace(/```json|```/g,"").trim()));}
+          catch(e){finish(null);}
+        }else{finish(null);}
+      });
+    });
   });
 }
 
-function callAI(b){
-  var prompt="Ты мастер астрологии. Два человека:\n"
-    +"Ч1: "+b.p1.d+"."+b.p1.m+"."+b.p1.y+" | "+b.w1.name+"("+b.w1.el+","+b.w1.mod+") | "+b.c1.name+"("+b.c1.baseEl+","+b.c1.yy+") | год:"+b.ye1+"\n"
-    +"Ч2: "+b.p2.d+"."+b.p2.m+"."+b.p2.y+" | "+b.w2.name+"("+b.w2.el+","+b.w2.mod+") | "+b.c2.name+"("+b.c2.baseEl+","+b.c2.yy+") | год:"+b.ye2+"\n"
-    +"Параметры: "+b.ec.label+"("+b.ec.score+"%), "+b.cc.label+"("+b.cc.score+"%), "+b.asp.name+"("+b.asp.score+"%)\n"
-    +'Ответь СТРОГО только JSON без markdown:\n{"union_title":"название 5-7 слов","union_myth":"метафора 2 предложения","p1_soul":"портрет ч1 3 предл","p2_soul":"портрет ч2 3 предл","p1_year_influence":"влияние года 2 предл","p2_year_influence":"влияние года 2 предл","synergies":[{"title":"т","desc":"д"},{"title":"т","desc":"д"},{"title":"т","desc":"д"},{"title":"т","desc":"д"}],"tensions":[{"title":"т","desc":"д"},{"title":"т","desc":"д"},{"title":"т","desc":"д"}],"love_score":75,"trust_score":80,"growth_score":70,"passion_score":85,"love_note":"2 предл","trust_note":"2 предл","growth_note":"2 предл","karma_message":"3-4 предл","practical_advice":"совет1; совет2; совет3","power_word":"слово"}';
-  var body={model:GROQ_MODEL,temperature:0.8,max_tokens:2000,
-    messages:[{role:"system",content:"Отвечай ТОЛЬКО валидным JSON без markdown."},{role:"user",content:prompt}]};
-  return fetchWithCors(body).then(function(r){return r.json();}).then(function(data){
-    var txt=data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content||"";
-    return JSON.parse(txt.replace(/```json|```/g,"").trim());
-  });
-}
-
-/* ══════ RENDER ══════ */
-function renderStatic(b){
+/* ══════ RENDER STATIC ══════ */
+function renderStaticAll(b){
+  var g1label=gGender[1]==="m"?"Мужчина":"Женщина",g2label=gGender[2]==="f"?"Женщина":"Мужчина";
   var h="";
   [{l:"Стихии",v:b.w1.el+" + "+b.w2.el,s:b.ec.label+" — "+b.ec.desc,score:b.ec.score},
    {l:"Модальности",v:b.w1.mod+" + "+b.w2.mod,s:b.mc.note,score:b.mc.score},
@@ -689,80 +726,93 @@ function renderStatic(b){
   document.getElementById("astro_params").innerHTML=h;
 
   var ph="";
-  [{w:b.w1,c:b.c1,ye:b.ye1,n:"Человек I",hg:"linear-gradient(135deg,#4c1d95,#7c3aed)"},
-   {w:b.w2,c:b.c2,ye:b.ye2,n:"Человек II",hg:"linear-gradient(135deg,#831843,#db2777)"}].forEach(function(x){
-    var t1=x.w.traits.map(function(t){return'<span class="tag" style="background:'+x.w.col+'18;color:'+x.w.col+';border:1px solid '+x.w.col+'28">'+esc(t)+'</span>';}).join("");
-    var ts=x.w.shadow.map(function(t){return'<span class="tag" style="background:#6b728015;color:#6b7280;border:1px solid #6b728025">'+esc(t)+'</span>';}).join("");
-    var t2=x.c.traits.map(function(t){return'<span class="tag" style="background:'+x.w.col+'18;color:'+x.w.col+';border:1px solid '+x.w.col+'28">'+esc(t)+'</span>';}).join("");
-    var ts2=x.c.shadow.map(function(t){return'<span class="tag" style="background:#6b728015;color:#6b7280;border:1px solid #6b728025">'+esc(t)+'</span>';}).join("");
-    var nk=x.n.replace(" ","_");
-    ph+='<div class="person-big"><div class="person-big-head" style="background:'+x.hg+'"><div class="pbh-bg-anim" style="background:'+x.hg+';background-size:200% 200%"></div><div class="pbh-top"><div><div class="pbh-label">'+esc(x.n)+'</div><div class="pbh-name">'+esc(x.w.sym)+' '+esc(x.w.name)+'</div><div class="pbh-sub">'+esc(x.w.el)+' · '+esc(x.w.ruler)+'</div></div><div class="pbh-emoji">'+esc(x.c.emoji)+'</div></div></div>'
+  var pData=[
+    {w:b.w1,c:b.c1,ye:b.ye1,n:g1label,hg:gGender[1]==="m"?"linear-gradient(135deg,#1e3a5f,#2563eb)":"linear-gradient(135deg,#831843,#db2777)",icon:gGender[1]==="m"?"♂":"♀"},
+    {w:b.w2,c:b.c2,ye:b.ye2,n:g2label,hg:gGender[2]==="f"?"linear-gradient(135deg,#831843,#db2777)":"linear-gradient(135deg,#1e3a5f,#2563eb)",icon:gGender[2]==="f"?"♀":"♂"}
+  ];
+  for(var pi=0;pi<pData.length;pi++){
+    var x=pData[pi];
+    var t1="",ts="",t2="",ts2="";
+    for(var ti=0;ti<x.w.traits.length;ti++)t1+='<span class="tag" style="background:'+x.w.col+'18;color:'+x.w.col+';border:1px solid '+x.w.col+'28">'+esc(x.w.traits[ti])+'</span>';
+    for(var ti=0;ti<x.w.shadow.length;ti++)ts+='<span class="tag" style="background:#6b728015;color:#6b7280;border:1px solid #6b728025">'+esc(x.w.shadow[ti])+'</span>';
+    for(var ti=0;ti<x.c.traits.length;ti++)t2+='<span class="tag" style="background:'+x.w.col+'18;color:'+x.w.col+';border:1px solid '+x.w.col+'28">'+esc(x.c.traits[ti])+'</span>';
+    for(var ti=0;ti<x.c.shadow.length;ti++)ts2+='<span class="tag" style="background:#6b728015;color:#6b7280;border:1px solid #6b728025">'+esc(x.c.shadow[ti])+'</span>';
+    var nk=x.n;
+    ph+='<div class="person-big"><div class="person-big-head" style="background:'+x.hg+'"><div class="pbh-bg-anim" style="background:'+x.hg+';background-size:200% 200%"></div><div class="pbh-top"><div><div class="pbh-label">'+x.icon+' '+esc(x.n)+'</div><div class="pbh-name">'+esc(x.w.sym)+' '+esc(x.w.name)+'</div><div class="pbh-sub">'+esc(x.w.el)+' · '+esc(x.w.ruler)+'</div></div><div class="pbh-emoji">'+esc(x.c.emoji)+'</div></div></div>'
       +'<div class="person-big-body">'
-      +'<div class="sub-head">⭐ Западный — '+esc(x.w.name)+'</div><div class="desc-text">'+esc(x.w.desc)+'</div>'
-      +'<div class="tags">'+t1+ts+'</div>'
+      +'<div class="sub-head">'+x.icon+' '+esc(x.n)+' · '+esc(x.w.name)+'</div><div class="desc-text">'+esc(x.w.desc)+'</div><div class="tags">'+t1+ts+'</div>'
       +'<div class="mini-grid"><div class="mini-cell"><div class="mc-label">Девиз</div><div class="mc-val">'+esc(x.w.motto)+'</div></div><div class="mini-cell"><div class="mc-label">Камень</div><div class="mc-val">'+esc(x.w.gem)+'</div></div><div class="mini-cell"><div class="mc-label">Режим</div><div class="mc-val" style="font-size:9px">'+esc(x.w.mod)+'</div></div></div>'
-      +'<div class="sub-head" style="margin-top:10px">🐉 Восточный — '+esc(x.c.emoji)+' '+esc(x.c.name)+'</div><div class="desc-text">'+esc(x.c.desc)+'</div>'
-      +'<div class="tags">'+t2+ts2+'</div>'
+      +'<div class="sub-head" style="margin-top:10px">🐉 Восточный — '+esc(x.c.emoji)+' '+esc(x.c.name)+'</div><div class="desc-text">'+esc(x.c.desc)+'</div><div class="tags">'+t2+ts2+'</div>'
       +'<div class="year-box"><b>Стихия года:</b> '+esc(x.ye)+'&nbsp;<span id="yi_'+nk+'" style="color:#6b7280">⏳</span></div>'
+      +'<div id="gender_role_'+nk+'" style="margin-top:8px;padding:10px;background:#f0fdf4;border-radius:10px;font-size:11px;color:#166534;display:none"></div>'
       +'<div class="soul-box"><div class="sub-head">✨ AI-синтез</div><div class="soul-text" id="soul_'+nk+'">⏳ Анализируется...</div></div>'
       +'</div></div>';
-  });
+  }
   document.getElementById("persons_body").innerHTML=ph;
 
   var det="";
-  [{t:"Стихии: "+b.w1.el+" ✦ "+b.w2.el,d:b.ec.desc},{t:"Аспект: "+b.asp.name,d:b.asp.desc},
-   {t:"Восток: "+b.cc.label,d:b.cc.desc},{t:"Модальности: "+b.w1.mod+" + "+b.w2.mod,d:b.mc.note}
-  ].forEach(function(x){det+='<div class="param-row"><div class="param-val">'+esc(x.t)+'</div><div class="param-desc">'+esc(x.d)+'</div></div>';});
+  [{t:"Стихии: "+b.w1.el+" ✦ "+b.w2.el,d:b.ec.desc},{t:"Аспект: "+b.asp.name,d:b.asp.desc},{t:"Восток: "+b.cc.label,d:b.cc.desc},{t:"Модальности: "+b.w1.mod+" + "+b.w2.mod,d:b.mc.note}].forEach(function(x){det+='<div class="param-row"><div class="param-val">'+esc(x.t)+'</div><div class="param-desc">'+esc(x.d)+'</div></div>';});
   document.getElementById("detail_body").innerHTML=det;
 
-  var rows=[["",b.w1.sym+" "+b.w1.name,b.w2.sym+" "+b.w2.name],["Стихия",b.w1.el,b.w2.el],["Модальность",b.w1.mod,b.w2.mod],
-    ["Управитель",b.w1.ruler,b.w2.ruler],["Девиз",b.w1.motto,b.w2.motto],["Камень",b.w1.gem,b.w2.gem],
-    ["Восток",b.c1.emoji+" "+b.c1.name,b.c2.emoji+" "+b.c2.name],["Вост.стихия",b.c1.baseEl,b.c2.baseEl],
-    ["Инь/Ян",b.c1.yy,b.c2.yy],["Стихия года",b.ye1,b.ye2]
-  ].map(function(r){return'<div class="pt-row"><span class="pt-label">'+esc(r[0])+'</span><span class="pt-v1">'+esc(r[1])+'</span><span class="pt-v2">'+esc(r[2])+'</span></div>';}).join("");
-  document.getElementById("table_body").innerHTML='<div class="param-table">'+rows+'</div>';
+  var g1l=gGender[1]==="m"?"♂":"♀",g2l=gGender[2]==="f"?"♀":"♂";
+  var rows=[["",(g1l+" "+b.w1.sym+" "+b.w1.name),(g2l+" "+b.w2.sym+" "+b.w2.name)],["Стихия",b.w1.el,b.w2.el],["Модальность",b.w1.mod,b.w2.mod],["Управитель",b.w1.ruler,b.w2.ruler],["Девиз",b.w1.motto,b.w2.motto],["Камень",b.w1.gem,b.w2.gem],["Восток",b.c1.emoji+" "+b.c1.name,b.c2.emoji+" "+b.c2.name],["Вост.стихия",b.c1.baseEl,b.c2.baseEl],["Инь/Ян",b.c1.yy,b.c2.yy],["Стихия года",b.ye1,b.ye2]];
+  var thtml="";for(var ri=0;ri<rows.length;ri++){var row=rows[ri];thtml+='<div class="pt-row"><span class="pt-label">'+esc(row[0])+'</span><span class="pt-v1">'+esc(row[1])+'</span><span class="pt-v2">'+esc(row[2])+'</span></div>';}
+  document.getElementById("table_body").innerHTML='<div class="param-table">'+thtml+'</div>';
 
+  var yData=[{n:g1label,ye:b.ye1,w:b.w1,c:b.c1,col:"#3b82f6"},{n:g2label,ye:b.ye2,w:b.w2,c:b.c2,col:"#ec4899"}];
   var yb="";
-  [{n:"Человек I",ye:b.ye1,w:b.w1,c:b.c1},{n:"Человек II",ye:b.ye2,w:b.w2,c:b.c2}].forEach(function(x){
-    var nk=x.n.replace(" ","_");
-    yb+='<div class="param-row"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:22px">'+esc(x.c.emoji)+'</span><span style="font-weight:600;font-size:13px">'+esc(x.n)+': '+esc(x.w.name)+'-'+esc(x.c.name)+'</span><span style="margin-left:auto;font-size:10px;padding:3px 10px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777)">'+esc(x.ye)+'</span></div><div class="param-desc" id="kyi_'+nk+'">⏳ Загружается...</div></div>';
-  });
+  for(var yi=0;yi<yData.length;yi++){
+    var y=yData[yi];
+    yb+='<div class="param-row"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:22px">'+esc(y.c.emoji)+'</span><span style="font-weight:600;font-size:13px">'+esc(y.n)+': '+esc(y.w.name)+'-'+esc(y.c.name)+'</span><span style="margin-left:auto;font-size:10px;padding:3px 10px;border-radius:999px;color:#fff;background:'+y.col+'">'+esc(y.ye)+'</span></div><div class="param-desc" id="kyi_'+y.n+'">⏳ Загружается...</div></div>';
+  }
   document.getElementById("year_body").innerHTML=yb;
 }
 
+/* ══════ RENDER AI ══════ */
 function renderAI(ai,b){
   document.getElementById("union_title").textContent=ai.union_title||"Анализ завершён";
   document.getElementById("power_word").textContent=ai.power_word||"✨";
   document.getElementById("union_myth").textContent=ai.union_myth||"";
   var mh="";
-  [{l:"Любовь ♥",s:ai.love_score,n:ai.love_note,c:"#EF4444"},{l:"Доверие 🤝",s:ai.trust_score,n:ai.trust_note,c:"#3B82F6"},
-   {l:"Рост 🌱",s:ai.growth_score,n:ai.growth_note,c:"#10B981"},{l:"Страсть 🔥",s:ai.passion_score,n:"",c:"#F97316"}
-  ].forEach(function(x){mh+=barHTML(x.l,x.s||50,x.n||"",x.c);});
+  [{l:"Любовь ♥",s:ai.love_score,n:ai.love_note,c:"#EF4444"},{l:"Доверие 🤝",s:ai.trust_score,n:ai.trust_note,c:"#3B82F6"},{l:"Рост 🌱",s:ai.growth_score,n:ai.growth_note,c:"#10B981"},{l:"Страсть 🔥",s:ai.passion_score,n:"",c:"#F97316"}].forEach(function(x){mh+=barHTML(x.l,x.s||50,x.n||"",x.c);});
   document.getElementById("measures").innerHTML=mh;
   if(ai.practical_advice){
     var pts=ai.practical_advice.split(";").filter(Boolean);
-    document.getElementById("advice_body").innerHTML=pts.map(function(t,i){
-      return'<div style="display:flex;gap:10px;margin-bottom:10px"><span style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#F59E0B,#f97316);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">'+(i+1)+'</span><p style="font-size:13px;color:#374151;line-height:1.6">'+esc(t.trim())+'</p></div>';
-    }).join("");
+    var ah="";for(var i=0;i<pts.length;i++){ah+='<div style="display:flex;gap:10px;margin-bottom:10px"><span style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#F59E0B,#f97316);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">'+(i+1)+'</span><p style="font-size:13px;color:#374151;line-height:1.6">'+esc(pts[i].trim())+'</p></div>';}
+    document.getElementById("advice_body").innerHTML=ah;
     document.getElementById("advice_section").style.display="block";
   }
-  ["Человек_I","Человек_II"].forEach(function(k,i){
-    var soul=document.getElementById("soul_"+k),yi=document.getElementById("yi_"+k),kyi=document.getElementById("kyi_"+k);
-    if(soul)soul.textContent=i===0?(ai.p1_soul||""):(ai.p2_soul||"");
-    if(yi)yi.textContent=i===0?(ai.p1_year_influence||""):(ai.p2_year_influence||"");
-    if(kyi)kyi.textContent=i===0?(ai.p1_year_influence||""):(ai.p2_year_influence||"");
-  });
-  if(ai.synergies){
-    document.getElementById("syn_body").innerHTML=ai.synergies.map(function(s,i){
-      return'<div class="compat-item"><div class="ci-num" style="background:linear-gradient(135deg,#10B981,#059669)">'+(i+1)+'</div><div><div class="ci-title">'+esc(s.title)+'</div><div class="ci-desc">'+esc(s.desc)+'</div></div></div>';
-    }).join("");
-  }
-  if(ai.tensions){
-    document.getElementById("ten_body").innerHTML=ai.tensions.map(function(t,i){
-      return'<div class="compat-item"><div class="ci-num" style="background:linear-gradient(135deg,#F59E0B,#d97706)">'+(i+1)+'</div><div><div class="ci-title">'+esc(t.title)+'</div><div class="ci-desc">'+esc(t.desc)+'</div></div></div>';
-    }).join("");
-  }
+  var g1label=gGender[1]==="m"?"Мужчина":"Женщина",g2label=gGender[2]==="f"?"Женщина":"Мужчина";
+  var s1=document.getElementById("soul_"+g1label),s2=document.getElementById("soul_"+g2label);
+  if(s1)s1.textContent=ai.p1_soul||"";if(s2)s2.textContent=ai.p2_soul||"";
+  var y1=document.getElementById("yi_"+g1label),y2=document.getElementById("yi_"+g2label);
+  if(y1)y1.textContent=ai.p1_year_influence||"";if(y2)y2.textContent=ai.p2_year_influence||"";
+  var ky1=document.getElementById("kyi_"+g1label),ky2=document.getElementById("kyi_"+g2label);
+  if(ky1)ky1.textContent=ai.p1_year_influence||"";if(ky2)ky2.textContent=ai.p2_year_influence||"";
+  var gr1=document.getElementById("gender_role_"+g1label),gr2=document.getElementById("gender_role_"+g2label);
+  if(gr1&&ai.p1_gender_role){gr1.innerHTML="<b>Роль в союзе:</b> "+esc(ai.p1_gender_role);gr1.style.display="block";}
+  if(gr2&&ai.p2_gender_role){gr2.innerHTML="<b>Роль в союзе:</b> "+esc(ai.p2_gender_role);gr2.style.display="block";}
+  if(ai.synergies){var sh="";for(var i=0;i<ai.synergies.length;i++){var s=ai.synergies[i];sh+='<div class="compat-item"><div class="ci-num" style="background:linear-gradient(135deg,#10B981,#059669)">'+(i+1)+'</div><div><div class="ci-title">'+esc(s.title)+'</div><div class="ci-desc">'+esc(s.desc)+'</div></div></div>';}document.getElementById("syn_body").innerHTML=sh;}
+  if(ai.tensions){var th="";for(var i=0;i<ai.tensions.length;i++){var t=ai.tensions[i];th+='<div class="compat-item"><div class="ci-num" style="background:linear-gradient(135deg,#F59E0B,#d97706)">'+(i+1)+'</div><div><div class="ci-title">'+esc(t.title)+'</div><div class="ci-desc">'+esc(t.desc)+'</div></div></div>';}document.getElementById("ten_body").innerHTML=th;}
   if(ai.karma_message){document.getElementById("karma_text").textContent=ai.karma_message;document.getElementById("karma_card").style.display="block";}
+  if(ai.dreams){
+    var d=ai.dreams;
+    var dreamsList=[
+      {icon:"💎",title:"Украшения для неё",text:d.jewels||"",col:"#ec4899",bg:"rgba(236,72,153,.1)"},
+      {icon:"🚗",title:"Автомобили пары",text:d.car||"",col:"#3b82f6",bg:"rgba(59,130,246,.1)"},
+      {icon:"🏡",title:"Идеальный дом",text:d.home||"",col:"#10B981",bg:"rgba(16,185,129,.1)"},
+      {icon:"✈️",title:"Путешествия мечты",text:d.travel||"",col:"#F59E0B",bg:"rgba(245,158,11,.1)"},
+      {icon:"🍽️",title:"Ресторан и кухня",text:d.restaurant||"",col:"#a855f7",bg:"rgba(168,85,247,.1)"},
+      {icon:"🎯",title:"Общие увлечения",text:d.hobby||"",col:"#06B6D4",bg:"rgba(6,182,212,.1)"}
+    ];
+    var dh="";
+    for(var i=0;i<dreamsList.length;i++){
+      var dm=dreamsList[i];
+      dh+='<div class="dream-item"><div class="dream-icon">'+dm.icon+'</div><div><div class="dream-title">'+esc(dm.title)+'</div><div class="dream-text">'+esc(dm.text)+'</div><span class="dream-badge" style="color:'+dm.col+';background:'+dm.bg+';border:1px solid '+dm.col+'40">По знакам</span></div></div>';
+    }
+    document.getElementById("dreams_body").innerHTML=dh;
+    document.getElementById("dreams_card").style.display="block";
+  }
 }
 </script>
 </body>
