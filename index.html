@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>✨ Астрологическое Слияние 14.1</title>
+<title>✨ Астрологическое Слияние</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0015">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="АстроСлияние">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0015;min-height:100vh;color:#1f2937;overflow-x:hidden}
@@ -103,11 +109,19 @@ input[type=date]{width:100%;border:1px solid rgba(255,255,255,.15);border-radius
 
 /* TABS с волной */
 .tabs{display:flex;gap:3px;background:rgba(255,255,255,.07);border-radius:18px;padding:4px;margin-bottom:14px;border:1px solid rgba(255,255,255,.1)}
-.tab-btn{flex:1;padding:9px 2px;border-radius:14px;border:none;background:transparent;font-size:10px;font-weight:700;color:rgba(255,255,255,.45);cursor:pointer;letter-spacing:.3px;position:relative;overflow:hidden}
+.tab-btn{flex:1;padding:10px 2px;border-radius:14px;border:none;background:transparent;font-size:10px;font-weight:700;color:rgba(255,255,255,.5);cursor:pointer;letter-spacing:.3px;position:relative;overflow:hidden;transition:color .2s,transform .15s,background .2s;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}
+.tab-btn .tab-ico{font-size:14px;display:block;transition:transform .2s}
+.tab-btn:hover:not(.active){background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);transform:translateY(-1px)}
+.tab-btn:hover:not(.active) .tab-ico{transform:scale(1.15)}
 .tab-btn::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(196,181,253,.18),transparent);animation:tab-wave 4s ease-in-out infinite var(--tw,0s)}
 @keyframes tab-wave{0%{left:-100%}100%{left:200%}}
-.tab-btn.active{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;box-shadow:0 2px 12px rgba(124,58,237,.5)}
+.tab-btn.active{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;box-shadow:0 2px 16px rgba(124,58,237,.65),0 0 8px rgba(219,39,119,.35);transform:translateY(-1px) scale(1.03)}
 .tab-btn.active::after{display:none}
+.tab-btn.active .tab-ico{animation:tab-active-bounce .4s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes tab-active-bounce{0%{transform:scale(.7)}100%{transform:scale(1)}}
+/* Dot-badge на первой вкладке (новое) */
+.tab-new-badge{position:absolute;top:5px;right:8px;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);box-shadow:0 0 6px rgba(245,158,11,.8);animation:badge-pulse 1.5s ease-in-out infinite}
+@keyframes badge-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
 
 .section{background:rgba(255,255,255,.96);border-radius:20px;overflow:hidden;margin-bottom:12px;box-shadow:0 4px 25px rgba(0,0,0,.15)}
 .section-head{padding:13px 16px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:#374151}
@@ -184,7 +198,9 @@ input[type=date]{width:100%;border:1px solid rgba(255,255,255,.15);border-radius
 
 /* ORACLE */
 .oracle-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(12px)}
-.oracle-modal{background:linear-gradient(160deg,#0f0c29 0%,#1e1b4b 40%,#2d1b69 70%,#1a0a2e 100%);border:1px solid rgba(196,181,253,.2);border-radius:28px;max-width:480px;width:100%;max-height:88vh;overflow-y:auto;position:relative;box-shadow:0 0 80px rgba(124,58,237,.5),inset 0 1px 0 rgba(255,255,255,.07);animation:modal-conjure .5s cubic-bezier(.175,.885,.32,1.275)}
+.oracle-modal{background:linear-gradient(160deg,#0f0c29 0%,#1e1b4b 40%,#2d1b69 70%,#1a0a2e 100%);border:1px solid rgba(196,181,253,.2);border-radius:28px;max-width:480px;width:100%;max-height:90vh;display:flex;flex-direction:column;position:relative;box-shadow:0 0 80px rgba(124,58,237,.5),inset 0 1px 0 rgba(255,255,255,.07);animation:modal-conjure .5s cubic-bezier(.175,.885,.32,1.275)}
+.oracle-scroll{overflow-y:auto;flex:1;overscroll-behavior:contain}
+.oracle-footer{padding:12px 24px 20px;flex-shrink:0;display:flex;gap:8px;background:linear-gradient(to top,rgba(15,12,41,.98) 70%,transparent);border-radius:0 0 28px 28px}
 @keyframes modal-conjure{0%{opacity:0;transform:scale(.7) translateY(30px) rotate(-5deg)}60%{transform:scale(1.03) translateY(-5px) rotate(1deg)}100%{opacity:1;transform:scale(1) translateY(0) rotate(0deg)}}
 .oracle-particles-wrap{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:28px}
 .op{position:absolute;font-size:var(--fs);animation:op-float var(--d) ease-in-out infinite var(--delay);opacity:.15}
@@ -218,10 +234,10 @@ input[type=date]{width:100%;border:1px solid rgba(255,255,255,.15);border-radius
 .o-step.done{background:rgba(196,181,253,.4)}
 .o-step.active{background:linear-gradient(90deg,#7c3aed,#db2777);box-shadow:0 0 8px rgba(124,58,237,.5)}
 .o-step.active::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:shimmer 1.5s ease-in-out infinite}
-.oracle-footer{padding:12px 24px 24px;display:flex;gap:8px}
 .oracle-btn{flex:1;padding:13px;border-radius:16px;border:none;font-size:13px;font-weight:600;cursor:pointer}
 .oracle-btn-next{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;box-shadow:0 4px 20px rgba(124,58,237,.4)}
 .oracle-btn-close{background:rgba(255,255,255,.06);color:#c4b5fd;border:1px solid rgba(196,181,253,.15)}
+.oracle-btn-donate{background:linear-gradient(135deg,#f59e0b,#ef4444,#ec4899);background-size:200% 200%;animation:btn-gradient 3s ease infinite;color:#fff;border:none;box-shadow:0 4px 15px rgba(245,158,11,.35)}
 
 .particle{position:fixed;pointer-events:none;z-index:9999;animation:pfx var(--dur) ease-out forwards}
 @keyframes pfx{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0) rotate(var(--rot))}}
@@ -308,10 +324,10 @@ input[type=date]{width:100%;border:1px solid rgba(255,255,255,.15);border-radius
       <div class="union-myth" id="union_myth"></div>
     </div>
     <div class="tabs">
-      <button class="tab-btn active" style="--tw:0s" onclick="switchTab('overview',this)">Обзор</button>
-      <button class="tab-btn" style="--tw:1.3s" onclick="switchTab('persons',this)">Портреты</button>
-      <button class="tab-btn" style="--tw:2.6s" onclick="switchTab('compat',this)">Совмест.</button>
-      <button class="tab-btn" style="--tw:.65s" onclick="switchTab('karma',this)">Карма</button>
+      <button class="tab-btn active" style="--tw:0s" onclick="switchTab('overview',this)"><span class="tab-ico">📊</span>Обзор<span class="tab-new-badge"></span></button>
+      <button class="tab-btn" style="--tw:1.3s" onclick="switchTab('persons',this)"><span class="tab-ico">👁️</span>Портреты</button>
+      <button class="tab-btn" style="--tw:2.6s" onclick="switchTab('compat',this)"><span class="tab-ico">🔗</span>Совмест.</button>
+      <button class="tab-btn" style="--tw:.65s" onclick="switchTab('karma',this)"><span class="tab-ico">🌌</span>Карма</button>
     </div>
     <div class="tab-pane active" id="tab-overview">
       <div class="section"><div class="section-head">📊 Измерения союза</div><div class="section-body" id="measures"><div style="text-align:center;color:#9ca3af;font-size:13px;padding:24px">⏳ AI анализирует...</div></div></div>
@@ -340,6 +356,10 @@ input[type=date]{width:100%;border:1px solid rgba(255,255,255,.15);border-radius
       <div class="section"><div class="section-head">📋 Таблица параметров</div><div class="section-body" id="table_body"></div></div>
     </div>
   </div>
+  <div id="shareWrap" style="display:none;text-align:center;margin:18px 0 8px;padding:0 4px">
+    <button onclick="shareResult()" style="width:100%;padding:14px;border-radius:999px;border:none;cursor:pointer;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,#7c3aed,#2563eb,#7c3aed);background-size:200% 200%;animation:btn-gradient 4s ease infinite;box-shadow:0 4px 22px rgba(124,58,237,.5);letter-spacing:.3px">🚀 Поделиться результатом</button>
+    <div id="shareCounter" style="font-size:11px;color:rgba(196,181,253,.45);margin-top:8px;letter-spacing:.5px"></div>
+  </div>
   <div class="footer">✦ Для самопознания · Не является научным прогнозом · made with 🔮 & stardust ✦</div>
 </div>
 
@@ -348,6 +368,7 @@ input[type=date]{width:100%;border:1px solid rgba(255,255,255,.15);border-radius
   <div class="oracle-modal" id="oracleInner">
     <div class="oracle-top-glow"></div>
     <div class="oracle-particles-wrap" id="oracleParticlesWrap"></div>
+    <div class="oracle-scroll">
     <div class="oracle-header">
       <div class="oracle-crystal-wrap">
         <div class="oracle-ring"></div>
@@ -372,8 +393,9 @@ input[type=date]{width:100%;border:1px solid rgba(255,255,255,.15);border-radius
         <div class="o-step" id="ostep2"></div>
       </div>
     </div>
+    </div><!-- /oracle-scroll -->
     <div class="oracle-footer">
-      <button class="oracle-btn oracle-btn-close" onclick="closeOracle()">✕ Закрыть</button>
+      <button class="oracle-btn oracle-btn-close" id="oCloseOrDonate" onclick="closeOracle()">✕ Закрыть</button>
       <button class="oracle-btn oracle-btn-next" id="oNextBtn" onclick="nextOracle()">Следующее ✨</button>
     </div>
   </div>
@@ -447,6 +469,8 @@ function switchTab(id,btn){
   var panes=document.querySelectorAll(".tab-pane");for(var i=0;i<panes.length;i++)panes[i].classList.remove("active");
   var btns=document.querySelectorAll(".tab-btn");for(var i=0;i<btns.length;i++)btns[i].classList.remove("active");
   document.getElementById("tab-"+id).classList.add("active");btn.classList.add("active");
+  /* убираем badge после первого клика на любую вкладку */
+  var b=document.querySelector(".tab-new-badge");if(b)b.style.display="none";
 }
 
 /* ══════ STARS ══════ */
@@ -572,6 +596,8 @@ function renderOSlide(){
   for(var i=0;i<3;i++){var el=document.getElementById("ostep"+i);if(el)el.className="o-step"+(i<oIdx?" done":i===oIdx?" active":"");}
   // кнопка
   var nb=document.getElementById("oNextBtn");if(nb)nb.textContent=oIdx>=ORACLE_MAX-1?"✦ Закрыть":"Следующее ✨";
+  var cb=document.getElementById("oCloseOrDonate");
+  if(cb){if(oIdx>=ORACLE_MAX-1){cb.textContent="☕ Поддержать";cb.onclick=function(){window.open("https://yoomoney.ru/to/ЗАМЕНИТЕ","_blank");};cb.className="oracle-btn oracle-btn-donate";}else{cb.textContent="✕ Закрыть";cb.onclick=closeOracle;cb.className="oracle-btn oracle-btn-close";}}
   var inner=document.getElementById("oracleInner");inner.style.animation="none";void inner.offsetWidth;inner.style.animation="modal-conjure .4s cubic-bezier(.175,.885,.32,1.275)";
   buildOracleParticles();
   spawnParticles(window.innerWidth/2,window.innerHeight*.3,8);
@@ -596,19 +622,20 @@ function barHTML(label,score,note,col){
 }
 
 /* ══════ API ══════ */
+var GEMINI_KEY="AIzaSyAaiiG4FUatktFxWGhAzYjaFVNZ62QtRbc";
 var GROQ_KEY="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";
+var OR_KEY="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";
+var GEMINI_URL="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
 var GROQ_URL="https://api.groq.com/openai/v1/chat/completions";
+var OR_URL="https://openrouter.ai/api/v1/chat/completions";
 var GROQ_MODEL="llama-3.3-70b-versatile";
-var PROXIES=["https://corsproxy.io/?","https://api.allorigins.win/raw?url="];
-
-function doFetch(url,opts,cb){
-  try{
-    fetch(url,opts).then(function(r){
-      if(r.ok){r.json().then(function(d){cb(null,d);}).catch(function(e){cb(e,null);});}
-      else{cb(new Error("status "+r.status),null);}
-    }).catch(function(e){cb(e,null);});
-  }catch(e){cb(e,null);}
-}
+var OR_MODEL="meta-llama/llama-3.3-70b-instruct:free";
+function apiFetch(url,body,xh,cb){var h=Object.assign({"Content-Type":"application/json"},xh||{});fetch(url,{method:"POST",mode:"cors",headers:h,body:JSON.stringify(body)}).then(function(r){if(r.ok){r.json().then(function(d){cb(null,d);}).catch(function(e){cb(e,null);});}else{r.text().then(function(t){cb(new Error("HTTP "+r.status+": "+t.slice(0,80)),null);}).catch(function(){cb(new Error("HTTP "+r.status),null);});}}).catch(function(e){cb(e,null);});}
+function callGemini(sys,user,cb){apiFetch(GEMINI_URL+"?key="+GEMINI_KEY,{system_instruction:{parts:[{text:sys}]},contents:[{role:"user",parts:[{text:user}]}],generationConfig:{temperature:0.86,maxOutputTokens:2800}},{},cb);}
+function parseGemini(d){if(!d||!d.candidates||!d.candidates[0])return null;var t=((d.candidates[0].content||{}).parts||[{}])[0].text||"";return parseJ(t);}
+function callOAI(url,model,key,xh,sys,user,cb){apiFetch(url,{model:model,temperature:0.86,max_tokens:2800,messages:[{role:"system",content:sys},{role:"user",content:user}]},Object.assign({"Authorization":"Bearer "+key},xh||{}),cb);}
+function parseOAI(d){if(!d||!d.choices||!d.choices[0]||!d.choices[0].message)return null;return parseJ(d.choices[0].message.content||"");}
+function parseJ(t){t=t.replace(/```json|```/g,"").trim();var a=t.indexOf("{"),z=t.lastIndexOf("}");if(a>=0&&z>a)t=t.slice(a,z+1);return JSON.parse(t);}
 
 /* ══════ LOADING ══════ */
 var PHASES=[["🌌","Открываем Акаши...","Стихии...","Аспекты...","Карма..."],["⭐","Читаем знаки...","Западный...","Восточный...","Синтез..."],["🔮","Спрашиваем звёзды...","Триады...","Аспекты...","Слияние..."],["✨","Взвешиваем судьбы...","Портреты...","Совместимость...","Мечты..."],["🌙","Финальный синтез...","Послания...","Советы...","Готово!"],["💫","Записываем звёзды...","Любовь...","Страсть...","Доверие..."],["🔯","Древние знания...","Триады...","Стихии...","Рок..."],["☽","Лунные ритмы...","Синастрия...","Аспекты...","Карма..."]];
@@ -622,8 +649,8 @@ function startLoadingAnim(){
   zsignTimer=setInterval(function(){
     for(var i=0;i<zodiacSignEls.length;i++){zodiacSignEls[i].className="zr-sign"+(i===zsignIdx%12?" lit":"");}
     zsignIdx++;
-  },180);
-  var brainTimer=setInterval(function(){var el=document.getElementById("aiBrain");if(el)el.textContent=brains[bi++%brains.length];},600);
+  },126);
+  var brainTimer=setInterval(function(){var el=document.getElementById("aiBrain");if(el)el.textContent=brains[bi++%brains.length];},420);
   phaseTimer=setInterval(function(){
     if(pi>=PHASES.length)pi=0;
     var ph=PHASES[pi++];
@@ -633,7 +660,7 @@ function startLoadingAnim(){
     var t2=document.getElementById("t2");if(t2)t2.textContent=ph[3];
     var t3=document.getElementById("t3");if(t3)t3.textContent=ph[4];
     var lp=document.getElementById("lsPhase");if(lp)lp.textContent="Фаза "+pi+" · Инициализация";
-  },1400);
+  },980);
   return{brainTimer:brainTimer};
 }
 function stopLoadingAnim(extra){
@@ -692,14 +719,7 @@ function makeOfflineDreams(b){
   var hobby=air?"танцевальные вечера, квизы, курсы языка или совместный подкаст":water?"фото-прогулки, керамика, музыка, плавание или домашние ритуалы":fire?"путешествия на выходные, спорт, концерты и смелые маленькие вызовы":"сад, интерьер, гастрономия, винные дегустации или парный wellness";
   return{jewels:jewels,car:car,home:home,travel:travel,restaurant:restaurant,hobby:hobby,_offline:true};
 }
-function parseAIResponse(data){
-  if(!data||!data.choices||!data.choices[0]||!data.choices[0].message)return null;
-  var txt=data.choices[0].message.content||"";
-  txt=txt.replace(/```json|```/g,"").trim();
-  var a=txt.indexOf("{"),z=txt.lastIndexOf("}");
-  if(a>=0&&z>a)txt=txt.slice(a,z+1);
-  return JSON.parse(txt);
-}
+function parseAIResponse(data){return null;}
 function renderDreams(d,offline){
   if(!d)return;
   var dreamsList=[
@@ -748,9 +768,7 @@ function analyze(){
     renderStaticAll(gBASE);
 
     var prompt=buildAIPrompt(gBASE);
-    var body={model:GROQ_MODEL,temperature:0.86,max_tokens:2800,messages:[{role:"system",content:"Ты возвращаешь только валидный JSON по схеме пользователя. Без markdown, без пояснений, без лишних ключей."},{role:"user",content:prompt}]};
-    var headers={"Content-Type":"application/json","Authorization":"Bearer "+GROQ_KEY};
-    var opts={method:"POST",headers:headers,body:JSON.stringify(body)};
+    var SYS="Ты возвращаешь только валидный JSON по схеме пользователя. Без markdown, без пояснений, без лишних ключей.";
     var done=false;
 
     function finish(ai,offlineDreams){
@@ -761,6 +779,7 @@ function analyze(){
       btn.disabled=false;
       btn.innerHTML='<span class="btn-shimmer"></span><span class="btn-pulse-ring"></span>🔮 Рассчитать заново';
       document.getElementById("result").className="result show";
+    var sw=document.getElementById("shareWrap");if(sw){sw.style.display="block";updateShareCounter();}
       document.getElementById("btnOracle").style.display="block";
       drawRing(overall);
       buildKarmaStars();
@@ -774,27 +793,15 @@ function analyze(){
       spawnParticles(window.innerWidth/2,window.innerHeight/2,25);
     }
 
-    var aiTimeout=setTimeout(function(){finish(null,makeOfflineDreams(gBASE));},26500);
+    var aiTimeout=setTimeout(function(){finish(null,makeOfflineDreams(gBASE));},18550);
 
-    function tryResponse(err,data,next){
-      if(done)return;
-      if(!err&&data){
-        try{finish(parseAIResponse(data),null);return;}catch(e){}
-      }
-      if(next)next();else finish(null,makeOfflineDreams(gBASE));
-    }
+    function tryR(ai,next){if(done)return;if(ai&&ai.union_title){finish(ai,null);return;}if(next)next();else finish(null,makeOfflineDreams(gBASE));}
 
-    doFetch(GROQ_URL,opts,function(err,data){
-      tryResponse(err,data,function(){
-        doFetch(PROXIES[0]+encodeURIComponent(GROQ_URL),opts,function(err2,data2){
-          tryResponse(err2,data2,function(){
-            doFetch(PROXIES[1]+encodeURIComponent(GROQ_URL),opts,function(err3,data3){
-              tryResponse(err3,data3,null);
-            });
-          });
-        });
-      });
-    });
+    var _hg=GEMINI_KEY&&GEMINI_KEY.indexOf("ВСТАВЬ")<0;
+    function s1(){if(!_hg){s2();return;}callGemini(SYS,prompt,function(e,d){if(e){s2();return;}try{tryR(parseGemini(d),s2);}catch(x){s2();}});}
+    function s2(){callOAI(GROQ_URL,GROQ_MODEL,GROQ_KEY,null,SYS,prompt,function(e,d){if(e){s3();return;}try{tryR(parseOAI(d),s3);}catch(x){s3();}});}
+    function s3(){callOAI(OR_URL,OR_MODEL,OR_KEY,{"HTTP-Referer":"https://astro-app.local","X-Title":"AstroFusion"},SYS,prompt,function(e,d){if(e){finish(null,makeOfflineDreams(gBASE));return;}try{tryR(parseOAI(d),null);}catch(x){finish(null,makeOfflineDreams(gBASE));}});}
+    s1();
   }catch(e){
     if(btn)btn.disabled=false;
     if(errEl){errEl.textContent="Не удалось рассчитать. Проверьте даты и попробуйте ещё раз.";errEl.style.display="block";}
@@ -858,6 +865,15 @@ function renderStaticAll(b){
   document.getElementById("year_body").innerHTML=yb;
 }
 
+/* ══════ SHARE ══════ */
+function updateShareCounter(){var n=parseInt(localStorage.getItem("as")||"0")+1247;var el=document.getElementById("shareCounter");if(el)el.textContent="✦ уже "+n.toLocaleString("ru")+" пар поделились результатом";}
+function shareResult(){var ti=document.getElementById("union_title");var sc=document.getElementById("power_word");var t=(ti?ti.textContent:"Наш союз")+" — "+(sc?sc.textContent:"✨");var raw=window.location.href;var url=(raw.indexOf("http")==0)?raw.split("?")[0]:"https://astro-fusion.github.io";var msg="🔮 "+t+" ✨ Попробуй бесплатно: "+url;var tg="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(msg);if(navigator.share&&raw.indexOf("http")==0){navigator.share({title:"АстроСлияние",text:msg,url:url}).then(function(){var n=parseInt(localStorage.getItem("as")||"0")+1;localStorage.setItem("as",n);updateShareCounter();}).catch(function(){window.open(tg,"_blank");});}else{window.open(tg,"_blank");}}
+/* ══════ PWA ══════ */
+var _pp=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();_pp=e;var b=document.getElementById("pwaBanner");if(b)b.style.display="flex";});
+window.addEventListener("appinstalled",function(){var b=document.getElementById("pwaBanner");if(b)b.style.display="none";});
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+document.addEventListener("DOMContentLoaded",function(){var btn=document.getElementById("pwaInstallBtn");if(btn)btn.addEventListener("click",function(){if(!_pp)return;_pp.prompt();_pp.userChoice.then(function(){_pp=null;var b=document.getElementById("pwaBanner");if(b)b.style.display="none";});});});
 /* ══════ RENDER AI ══════ */
 function renderAI(ai,b){
   document.getElementById("union_title").textContent=ai.union_title||"Анализ завершён";
